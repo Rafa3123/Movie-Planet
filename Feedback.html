@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Feedback — Movie Planet</title>
+	<link rel="stylesheet" href="styles6.css">
+	<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+	<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="feedback-page">
+	<main class="feedback-wrapper">
+		<section class="feedback-card">
+			<h1> Your Feedback is Important!</h1>
+			<p class="feedback-subtitle">
+				Let us know what you think about the Movie Planet website — design, navigation, or features you would improve.
+			</p>
+
+			<div class="feedback-notice" role="note">
+				<span class="feedback-notice-icon" aria-hidden="true">✉</span>
+				<p>
+					Submitting this form sends a REAL email to <strong>mendoz@interia.pl</strong>.
+					Your ratings and notes help me improve the site’s layout, usability, and features.
+					Please take a short moment to answer a few questions.Thank you!
+				</p>
+			</div>
+
+			<!-- Po rejestracji na formspree.io podmień YOUR_FORM_ID na swój kod -->
+			<form id="feedback-form" action="https://formspree.io/f/mgaylrkn" method="POST" class="feedback-form">
+				<!-- 1. Dane opcjonalne -->
+				<div class="form-row contact-row">
+					<label>
+						<span>Name (optional)</span>
+						<input type="text" name="name" placeholder="e.g. Alex">
+					</label>
+					<label>
+						<span>Email (optional)</span>
+						<input type="email" name="email" placeholder="alex@example.com">
+					</label>
+				</div>
+
+				<!-- 2–3. Wygląd i czytelność -->
+				<div class="form-row">
+					<label>
+						<span>1. Visual Design &amp; Atmosphere</span>
+						<select name="visual_design" required>
+							<option value="">Choose an option</option>
+							<option value="Excellent">Excellent — love the dark cinema theme</option>
+							<option value="Good">Good — clean and cohesive</option>
+							<option value="Average">Average — needs more polish</option>
+							<option value="Poor">Poor — didn't like the style</option>
+						</select>
+					</label>
+					<label>
+						<span>2. Readability &amp; Contrast</span>
+						<select name="readability" required>
+							<option value="">Choose an option</option>
+							<option value="Very easy to read">Very easy to read</option>
+							<option value="Mostly clear">Mostly clear</option>
+							<option value="Hard in places">A bit hard to read in places</option>
+						</select>
+					</label>
+				</div>
+
+				<!-- 4–5. Nawigacja i zakupy / rezerwacje -->
+				<div class="form-row">
+					<label>
+						<span>3. Navigation &amp; Usability</span>
+						<select name="navigation" required>
+							<option value="">Choose an option</option>
+							<option value="Very intuitive">Very clear &amp; intuitive</option>
+							<option value="Mostly clear">Mostly clear</option>
+							<option value="Confusing">A bit confusing to find pages</option>
+						</select>
+					</label>
+					<label>
+						<span>4. Ticket Booking &amp; Vouchers Flow</span>
+						<select name="booking_flow" required>
+							<option value="">Choose an option</option>
+							<option value="Smooth & clear">Smooth &amp; easy to understand</option>
+							<option value="Okay">Okay, could be simpler</option>
+							<option value="Confusing">Confusing / had issues</option>
+							<option value="Did not test">I didn't test it</option>
+						</select>
+					</label>
+				</div>
+
+				<!-- 6–7. Filmy/zwiastuny i szybkość -->
+				<div class="form-row">
+					<label>
+						<span>5. Movies, Trailers &amp; Search</span>
+						<select name="movies_features">
+							<option value="Works great">Works great &amp; feels complete</option>
+							<option value="Good">Good, basic features are there</option>
+							<option value="Needs improvements">Could use more features</option>
+							<option value="Did not test">I didn't test it</option>
+						</select>
+					</label>
+					<label>
+						<span>6. Speed &amp; Smoothness</span>
+						<select name="performance">
+							<option value="Fast & smooth">Fast &amp; smooth</option>
+							<option value="Decent">Decent</option>
+							<option value="Slow">Felt slow or laggy</option>
+						</select>
+					</label>
+				</div>
+
+				<!-- 8. Jakie sekcje działały najlepiej (checkboxy) -->
+				<div class="checkbox-group">
+					<span class="rating-label">7. Which sections did you like the most? (optional)</span>
+					<div class="checkbox-grid">
+						<label class="checkbox-item">
+							<input type="checkbox" name="liked_sections[]" value="Movies & Trailers">
+							<span>Movies &amp; Trailers</span>
+						</label>
+						<label class="checkbox-item">
+							<input type="checkbox" name="liked_sections[]" value="Cinemas & Booking">
+							<span>Cinemas &amp; Booking</span>
+						</label>
+						<label class="checkbox-item">
+							<input type="checkbox" name="liked_sections[]" value="Vouchers & Membership">
+							<span>Vouchers &amp; Membership</span>
+						</label>
+						<label class="checkbox-item">
+							<input type="checkbox" name="liked_sections[]" value="Careers Page">
+							<span>Careers Page</span>
+						</label>
+					</div>
+				</div>
+
+				<!-- 9. Komentarz -->
+				<label class="full-width">
+					<span>8. Your Feedback / Suggestions</span>
+					<textarea name="message" rows="4" required placeholder="What worked well? What would you improve or add?"></textarea>
+				</label>
+
+				<!-- Gwiazdki na samym końcu -->
+				<div class="rating-group">
+					<span class="rating-label">9. Overall Rating</span>
+					<div class="star-rating" role="radiogroup" aria-label="Overall rating">
+						<input type="radio" id="star5" name="rating" value="5" required>
+						<label for="star5" title="5 stars">★</label>
+						<input type="radio" id="star4" name="rating" value="4">
+						<label for="star4" title="4 stars">★</label>
+						<input type="radio" id="star3" name="rating" value="3">
+						<label for="star3" title="3 stars">★</label>
+						<input type="radio" id="star2" name="rating" value="2">
+						<label for="star2" title="2 stars">★</label>
+						<input type="radio" id="star1" name="rating" value="1">
+						<label for="star1" title="1 star">★</label>
+					</div>
+				</div>
+
+				<div class="feedback-footer-actions">
+					<button type="submit" class="feedback-submit">Send Feedback</button>
+					<a href="index.html" class="back-arrow-link" aria-label="Back to homepage">
+						&larr; Back to Home
+					</a>
+				</div>
+			</form>
+
+			
+
+
+
+
+
+			<script>
+				document.addEventListener("DOMContentLoaded", function () {
+					const form = document.getElementById("feedback-form");
+					const statusEl = document.getElementById("feedback-status");
+					const isPlaceholder = form.action.includes("YOUR_FORM_ID");
+
+					form.addEventListener("submit", function (e) {
+						// Tryb podglądu lokalnego, dopóki nie podepniesz swojego linku z Formspree
+						if (isPlaceholder) {
+							e.preventDefault();
+							const data = new FormData(form);
+							const rating = data.get("rating") || "—";
+							statusEl.textContent = `Preview mode: thank you for your ${rating}/5 rating! Connect Formspree to receive real emails.`;
+							form.reset();
+						}
+					});
+				});
+			</script>
+</body>
+</html>

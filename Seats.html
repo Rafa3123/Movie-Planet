@@ -1,0 +1,2396 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Planet Booking System</title>
+    <style>
+        body {
+            background-color: #05140b;
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .booking-panel {
+            background-color: #0b2e1e;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.5em;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+            position: relative;
+        }
+
+        .day-badge {
+            background-color: #111;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: center;
+            min-width: 65px;
+            font-size: 0.85em;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+            .day-badge:hover {
+                border-color: #ff7a00;
+            }
+
+            .day-badge.active {
+                background-color: #cc5200 !important;
+                border-color: #cc5200 !important;
+                color: white !important;
+                font-weight: bold;
+                box-shadow: 0 0 10px rgba(204, 82, 0, 0.4);
+            }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            color: #ccc;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            background: #111;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .snacks-custom-select {
+            width: 100%;
+            /* 1. Zwiększamy padding, żeby tekst miał miejsce */
+            padding: 10px 45px 10px 10px;
+            /* 2. Pozwalamy na zawijanie tekstu do nowej linii */
+            white-space: normal;
+            /* 3. Usuwamy ograniczenia, które dodaliśmy poprzednio */
+            overflow: visible;
+            background-color: #111;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.95em;
+            cursor: pointer;
+            box-sizing: border-box;
+            position: relative;
+            user-select: none;
+            /* Strzałka pozostaje na swoim miejscu */
+            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='%23ff7a00' d='M0 0l5 6 5-6z'/></svg>");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            white-space: pre-wrap !important;
+        }
+
+
+        .snacks-options-box {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            background-color: #111;
+            border: none;
+            border-radius: 6px;
+            z-index: 1000;
+            box-sizing: border-box;
+            margin-top: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.8);
+            max-height: 250px;
+            overflow-y: auto;
+            justify-content: center;
+            padding-left: 25px;
+        }
+
+
+
+            .snacks-options-box.show {
+                display: block;
+            }
+
+        /* Zapewnia, że każdy wiersz z produktem działa jako elastyczny układ */
+        .snack-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            padding: 10px 15px !important;
+        }
+
+        .snack-info {
+            flex: 1; /* Nazwa i punkty zajmują lewą stronę */
+            font-size: 0.9em;
+        }
+
+        .snack-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* Odstęp między ceną a przyciskami */
+        }
+
+        .price-tag {
+            font-weight: bold;
+            color: #ff7a00;
+        }
+        /* Wymuszamy, aby cena była przed przyciskami */
+        .qty-container {
+            display: flex;
+            align-items: center;
+            order: 2; /* Przesuwa kontener z +/- na prawo */
+        }
+
+        /* Dodajemy cenę obok przycisków */
+        .snack-item::after {
+            content: attr(data-price-text); /* Wymaga dodania atrybutu w HTML, ale to bezpieczniejsze */
+            order: 1;
+            margin-right: 10px;
+            color: #ff7a00;
+            font-weight: bold;
+        }
+
+        .snack-item:hover {
+            background-color: #1a1a1a;
+        }
+
+
+
+
+
+
+
+        .screen {
+            background: linear-gradient(to bottom, #ff7f50, transparent);
+            height: 8px;
+            width: 90%;
+            margin: 20px auto;
+            border-radius: 50%;
+            box-shadow: 0 3px 15px #ff7f50;
+        }
+
+        .cinema-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+            margin: 20px 0;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .row-label {
+            width: 22px;
+            text-align: center;
+            font-weight: bold;
+            color: #ffffff;
+            flex-shrink: 0;
+        }
+
+
+        .seat {
+            position: relative;
+            width: 30px;
+            height: 30px;
+            background-color: #2e7d32;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .row .seat:nth-child(4) {
+            margin-right: 25px;
+        }
+
+        .seat:hover {
+            background-color: #ff7f50;
+        }
+
+        .seat.selected {
+            background-color: #ff7a00;
+        }
+
+        .seat.occupied {
+            background-color: #434343 !important;
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 0.8em;
+            margin-bottom: 20px;
+            color: #aaa;
+            align-items: center;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .legend .seat {
+            width: 20px;
+            height: 20px;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        .summary {
+            background: rgba(0,0,0,0.2);
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.95em;
+        }
+
+            .summary p {
+                margin: 5px 0;
+                display: flex;
+                justify-content: space-between;
+            }
+
+        .highlight {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .btn-book {
+            background-color: #d32f2f;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+            .btn-book:hover {
+                background-color: #e06c40;
+            }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .modal-content {
+            background: #142318;
+            border: 2px solid #ff7a00;
+            border-radius: 15px;
+            padding: 30px;
+            width: 350px;
+            text-align: center;
+            color: white;
+            font-family: sans-serif;
+            box-shadow: 0 0 20px rgba(255, 122, 0, 0.4);
+        }
+
+        .modal-amount {
+            font-size: 20px;
+            margin: 15px 0;
+        }
+        /* Wymusza brak ramki z klasy overlay, gdy jest ona użyta na naszym modalu */
+        #loginModal.modal-overlay {
+            border: none !important;
+        }
+
+
+        #pay-amount {
+            color: #ff7a00;
+            font-weight: bold;
+        }
+
+        .status-container {
+            margin: 20px 0;
+            min-height: 50px;
+        }
+
+        .spinner {
+            width: 30px;
+            height: 30px;
+            border: 4px solid rgba(255,255,255,0.1);
+            border-top-color: #ff7a00;
+            border-radius: 50%;
+            margin: 10px auto;
+            animation: spin 1s infinite linear;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+            .modal-buttons button {
+                padding: 10px 20px;
+                border: none;
+                border-radius: 5px;
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+        #pay-btn {
+            background: #ff7a00;
+            color: white;
+        }
+
+        #cancel-pay-btn {
+            background: #434343;
+            color: white;
+        }
+
+        #days-container {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+            #days-container::-webkit-scrollbar {
+                display: none;
+            }
+
+        .nav-arrow {
+            background: #111;
+            border: 1px solid #444;
+            color: #ff7a00;
+            font-weight: bold;
+            font-size: 1.1em;
+            padding: 0 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .points-grid-container {
+            display: grid !important;
+            grid-template-columns: auto 1fr !important; /* Pierwsza kolumna na checkbox, druga na tekst */
+            align-items: center !important; /* Wyrównanie w pionie */
+            gap: 10px !important; /* Odstęp między checkboxem a tekstem */
+            margin: 15px 0 !important;
+            text-align: left !important;
+            width: 100% !important;
+        }
+
+        .points-checkbox {
+            margin: 0 !important;
+            cursor: pointer;
+        }
+
+        .points-label-text {
+            margin: 0 !important;
+            cursor: pointer;
+            font-size: 14px; /* Możesz dostosować */
+            white-space: nowrap; /* Zapobiega łamaniu tekstu do nowej linii */
+        }
+
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Styl dla kontenera ilości */
+        .qty-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px; /* Odstęp między przyciskiem a liczbą */
+            margin-left: 20px; /* Odsunięcie od napisu po lewej */
+        }
+
+        .qty-btn {
+            background: #ff7a00;
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-display {
+            width: 35px;
+            text-align: center;
+            background: #000;
+            color: #fff;
+            border: 1px solid #444;
+            padding: 4px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        #loginModal {
+            position: fixed !important;
+            top: 50% !important;
+            left: 50% !important;
+            transform: translate(-50%, -50%) !important;
+            width: 350px !important;
+            height: auto !important;
+            background-color: #1a1a1a !important;
+            border: 2px solid #ff7300 !important;
+            border-radius: 12px !important;
+            padding: 25px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5) !important;
+            z-index: 9999 !important; /* Zwiększone z 1000 na 9999 */
+            display: none;
+            color: white;
+            text-align: center;
+        }
+
+            /* Pola tekstowe - ciemne i stylowe */
+            #loginModal input {
+                width: 100%;
+                padding: 12px;
+                margin: 10px 0;
+                background-color: #333;
+                border: 1px solid #444;
+                border-radius: 6px;
+                color: white;
+                box-sizing: border-box;
+            }
+
+        /* Przyciski - Pomarańczowy dla głównego, szary dla Cancel */
+        .btn-group {
+            display: flex;
+            gap: 25px;
+            margin-top: 15px;
+        }
+
+        #loginModal button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        #submitBtn {
+            background-color: #ff7300;
+            color: white;
+        }
+        /* Pomarańczowy */
+        #cancelBtn {
+            background-color: #444;
+            color: white;
+        }
+        /* Szary */
+
+        /* Link "Masz już konto?" */
+        #loginModal p {
+            margin-top: 15px;
+            font-size: 0.9em;
+        }
+
+        #loginModal a {
+            color: #ff7300;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        #loginModal button:hover {
+            transform: scale(1.02); /* Lekkie powiększenie po najechaniu */
+        }
+
+
+
+
+
+        /* 1. Upewnij się, że formularz jest kontenerem dla przycisków */
+        #authForm {
+            position: relative; /* Dzięki temu 'absolute' w przyciskach zadziała względem formularza */
+        }
+
+        /* 2. Wspólna klasa dla obu przycisków */
+        .toggle-btn-style {
+            position: absolute;
+            right: 35px; /* Dopasuj, żeby nie nachodziło na tekst */
+            background: none;
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            padding: 0;
+            /* Usuwamy transform, ustawimy top na sztywno dla pewności */
+            height: 40px;
+            line-height: 40px;
+        }
+
+        #toggle-pass {
+            top: 60px;
+        }
+
+        #toggle-pass2 {
+            top: 120px;
+        }
+    </style>
+
+    <style>
+        @media (max-width: 750px) {
+            #payment-modal .modal-content {
+                width: 90% !important;
+                max-width: 340px !important;
+                max-height: 86vh !important;
+                padding: 12px 14px !important;
+                overflow-y: auto !important;
+                box-sizing: border-box !important;
+            }
+
+            #payment-modal h2 {
+                font-size: 15px !important;
+                margin: 0 0 4px 0 !important;
+            }
+
+            #payment-modal .modal-amount {
+                font-size: 13px !important;
+                margin: 0 0 6px 0 !important;
+            }
+
+            #payment-modal #payment-card-icons {
+                gap: 10px !important;
+                margin: 6px 0 10px 0 !important;
+            }
+
+                #payment-modal #payment-card-icons img {
+                    height: 26px !important;
+                }
+
+            #payment-modal #card-form-wrapper {
+                padding: 10px !important;
+                margin-bottom: 10px !important;
+            }
+
+                #payment-modal #card-form-wrapper input,
+                #payment-modal #voucher-wrapper input {
+                    padding: 6px 8px !important;
+                    font-size: 12px !important;
+                }
+
+            #payment-modal #voucher-wrapper {
+                margin-bottom: 8px !important;
+            }
+
+                #payment-modal #voucher-wrapper button,
+                #payment-modal .modal-buttons button {
+                    padding: 6px 10px !important;
+                    font-size: 12px !important;
+                }
+        }
+    </style>
+
+    <style>
+        #payment-modal .modal-content {
+            width: 90% !important;
+            max-width: 360px !important;
+            max-height: 90vh !important;
+            padding: 12px 14px !important;
+            overflow-y: auto !important;
+            box-sizing: border-box !important;
+        }
+
+        #payment-modal h2 {
+            font-size: 16px !important;
+            margin: 0 0 4px 0 !important;
+        }
+
+        #payment-modal .modal-amount {
+            font-size: 19px !important;
+            font-weight: 700 !important;
+            line-height: 1.25 !important;
+            margin: 2px 0 8px 0 !important;
+        }
+
+        #payment-modal #payment-card-icons {
+            gap: 10px !important;
+            margin: 6px 0 10px 0 !important;
+        }
+
+            #payment-modal #payment-card-icons img {
+                height: 26px !important;
+            }
+
+        #payment-modal #card-form-wrapper {
+            padding: 10px !important;
+            margin-bottom: 10px !important;
+        }
+
+            #payment-modal #card-form-wrapper > div {
+                margin-bottom: 8px !important;
+            }
+
+            #payment-modal #card-form-wrapper input,
+            #payment-modal #voucher-wrapper input {
+                padding: 6px 8px !important;
+                font-size: 12px !important;
+            }
+
+        #payment-modal #voucher-wrapper {
+            margin-bottom: 8px !important;
+        }
+
+            #payment-modal #voucher-wrapper button {
+                padding: 6px 10px !important;
+                font-size: 12px !important;
+            }
+
+        #payment-modal .modal-buttons {
+            gap: 26px !important;
+            margin-top: 10px !important;
+        }
+
+            #payment-modal .modal-buttons button {
+                min-width: 92px !important;
+                padding: 7px 14px !important;
+                font-size: 13px !important;
+                font-weight: 600 !important;
+            }
+
+        #payment-modal .status-container p,
+        #payment-modal #status-text,
+        .modal-overlay .status-container p,
+        .modal-overlay #status-text {
+            font-size: 14px !important;
+            line-height: 1.25 !important;
+            margin: 0 !important;
+            text-align: center !important;
+        }
+
+
+        @media (max-width: 750px) {
+            #payment-modal .modal-content {
+                max-width: 340px !important;
+                padding: 10px 12px !important;
+            }
+        }
+
+        #payment-modal #card-form-wrapper label {
+            text-align: center !important;
+        }
+
+
+        @media (max-width: 600px) {
+
+
+            body {
+                display: block !important;
+                width: 100% !important;
+                min-height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+
+            .booking-panel {
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 12px 10px !important;
+                border-radius: 0 !important;
+                box-sizing: border-box !important;
+            }
+
+            .booking-panel {
+                zoom: 0.95 !important;
+                box-sizing: border-box !important;
+            }
+
+
+        }
+
+
+
+    </style>
+
+
+
+
+
+
+
+
+</head>
+<body>
+
+    <div class="booking-panel">
+        <h2>Movie Planet Tickets</h2>
+        <div class="form-group">
+            <div id="location-badge" style="color: #ff7a00; font-weight: bold; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;"></div>
+
+            <label>Select Date & Movie:</label>
+            <div id="selected-movie-info" style="color: #ffcc00; font-weight: bold; font-size: 1.05em; margin: 8px 0; padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.1);"></div>
+
+            <div style="display: flex; gap: 8px; margin-bottom: 15px; align-items: stretch;">
+                <button type="button" class="nav-arrow" onclick="scrollDays(-120)">&lt;</button>
+                <div id="days-container" style="display: flex; gap: 8px; overflow-x: auto; flex-grow: 1; scroll-behavior: smooth; padding-bottom: 2px;"></div>
+                <button type="button" class="nav-arrow" onclick="scrollDays(120)">&gt;</button>
+            </div>
+            <select id="movie-details" style="display: none;"></select>
+        </div>
+
+        <div class="screen"></div>
+
+        <div class="cinema-container" id="cinema">
+            <div class="row"><div class="row-label">A</div>
+                <div class="seat" data-row="A">1</div><div class="seat" data-row="A">2</div><div class="seat occupied" data-row="A">3</div><div class="seat" data-row="A">4</div>
+                <div class="seat" data-row="A">5</div><div class="seat" data-row="A">6</div><div class="seat" data-row="A">7</div><div class="seat" data-row="A">8</div>
+            </div>
+            <div class="row"><div class="row-label">B</div>
+                <div class="seat" data-row="B">9</div><div class="seat" data-row="B">10</div><div class="seat" data-row="B">11</div><div class="seat" data-row="B">12</div>
+                <div class="seat" data-row="B">13</div><div class="seat occupied" data-row="B">14</div><div class="seat" data-row="B">15</div><div class="seat" data-row="B">16</div>
+            </div>
+            <div class="row"><div class="row-label">C</div>
+                <div class="seat" data-row="C">17</div><div class="seat" data-row="C">18</div><div class="seat" data-row="C">19</div><div class="seat" data-row="C">20</div>
+                <div class="seat" data-row="C">21</div><div class="seat" data-row="C">22</div><div class="seat" data-row="C">23</div><div class="seat" data-row="C">24</div>
+            </div>
+            <div class="row"><div class="row-label">D</div>
+                <div class="seat" data-row="D">25</div><div class="seat occupied" data-row="D">26</div><div class="seat" data-row="D">27</div><div class="seat" data-row="D">28</div>
+                <div class="seat" data-row="D">29</div><div class="seat" data-row="D">30</div><div class="seat" data-row="D">31</div><div class="seat" data-row="D">32</div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item"><div class="seat"></div> Available</div>
+            <div class="legend-item"><div class="seat selected"></div> Selected</div>
+            <div class="legend-item"><div class="seat occupied"></div> Occupied</div>
+        </div>
+
+        <div class="form-group">
+            <label>Snacks & Drinks (Select multiple):</label>
+            <div id="snacks-select-trigger" class="snacks-custom-select" onclick="toggleSnacksDropdown(event)">None selected</div>
+            <input type="hidden" id="snack-summary-sync" value="">
+
+            <div id="snacks-options-container" class="snacks-options-box" style="padding-right: 20px;">
+                <button type="button" onclick="resetAllSnacks()" style=" width: 30%; margin: 10px auto; display: block; padding: 12px; background-color: #ff7f50;; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; ">
+                    Clear Choice
+                </button>
+
+                <div class="snack-item" data-points="70" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Large Combo: Large Popcorn + Cola <br> <b>(70 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+9.50 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 9.50)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="9.50">
+                            <button type="button" onclick="adjustQty(this, 1, 9.50)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="50" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Small Combo: Small Popcorn + Cola <br> <b>(50 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+8.00 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 8.00)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="8.00">
+                            <button type="button" onclick="adjustQty(this, 1, 8.00)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="50" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Large Popcorn <br> <b>(50 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+5.00 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 5.00)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="5.00">
+                            <button type="button" onclick="adjustQty(this, 1, 5.00)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="25" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Small Popcorn <br> <b>(25 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+3.50 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 3.50)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="3.50">
+                            <button type="button" onclick="adjustQty(this, 1, 3.50)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="50" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Large Cola <br> <b>(50 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+3.00 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 3.00)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="3.00">
+                            <button type="button" onclick="adjustQty(this, 1, 3.00)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="25" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Small Cola <br> <b>(25 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+2.00 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 2.00)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="2.00">
+                            <button type="button" onclick="adjustQty(this, 1, 2.00)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="60" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Hot Dog <br> <b>(60 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+6.00 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 6.00)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="6.00">
+                            <button type="button" onclick="adjustQty(this, 1, 6.00)">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="snack-item" data-points="40" onclick="handleSnackClick(this, event)">
+                    <span class="snack-info">Nachos with Cheese <br> <b>(40 pts)</b></span>
+                    <div class="snack-actions">
+                        <span class="price-tag">+4.50 €</span>
+                        <div class="qty-container" onclick="event.stopPropagation()">
+                            <button type="button" onclick="adjustQty(this, -1, 4.50)">-</button>
+                            <input type="text" class="qty-display" value="0" readonly data-price="4.50">
+                            <button type="button" onclick="adjustQty(this, 1, 4.50)">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="userName" placeholder="Your Name & Surname" minlength="3" oninput="this.value = this.value.replace(/[^\p{L} ]+/gu, '')" required>
+            <div class="form-group" style="margin-top: 15px;">
+                <input type="text" id="userPhone" placeholder="Your Phone Number..." minlength="4" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required>
+            </div>
+        </div>
+
+        <div class="summary">
+            <p>Number of Seats: <span id="count" class="highlight">0</span></p>
+            <p>Selected Seats: <span id="seats-details" style="color: #ff7a00; font-weight: bold;">None</span></p>
+            <p>Tickets Costs: <span id="tickets-total" style="color: #ffcc00; font-weight: bold;">0.00 €</span></p>
+            <p>Food & Drinks: <span id="food-total" style="color: #ffcc00; font-weight: bold;">0.00 €</span></p>
+            <p>TOTAL PRICE: <span id="total" style="color: #ffcc00; font-weight: bold; font-size: 1.2em;">0.00 €</span></p>
+
+        </div>
+        <div style="margin: 10px 0; display: flex; align-items: center; gap: 8px;">
+            <label for="use-points-checkbox" style="font-size: 0.95em; color: #ffcc00; font-weight: 500; cursor: pointer; margin: 0;">
+                Use Points for snacks (You Have: <span id="user-points-display" style="color: #ffcc00;">3</span> pts)
+            </label>
+            <input type="checkbox" id="use-points-checkbox" style="cursor: pointer; width: 16px; height: 16px; accent-color: #ffcc00; margin: 0; position: relative; top: -1px;">
+            <span id="auth-icon" style="cursor: pointer; font-size: 24px; margin-left: auto; display: inline-block; filter: invert(53%) sepia(85%) saturate(3000%) hue-rotate(5deg) brightness(100%) contrast(100%);" onclick="toggleAuth()">👤</span>
+        </div>
+
+        <button class="btn-book" onclick="submitReservation()">Proceed to Payment</button>
+    </div>
+
+    <div id="payment-modal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-height: 90vh; overflow-y: auto;">
+            <h2>Movie Planet Payment</h2>
+            <p class="modal-amount">Amount to pay: <span id="pay-amount">0.00 €</span></p>
+
+            <div id="payment-card-icons" style="display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 12px; margin-bottom: 22px;">
+                <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" style="height: 38px; width: auto;">
+                <img src="https://img.icons8.com/color/48/mastercard.png" alt="MasterCard" style="height: 38px; width: auto;">
+                <img src="https://img.icons8.com/color/48/maestro.png" alt="Maestro" style="height: 38px; width: auto;">
+            </div>
+
+            <div id="card-form-wrapper" style="background: rgba(0, 0, 0, 0.4); border: 1px solid #ff7a00; border-radius: 8px; padding: 15px; text-align: left; box-sizing: border-box; margin-bottom: 15px;">
+                <div style="margin-bottom: 12px;">
+                    <div style="margin-bottom: 12px; text-align: left;">
+                        <label for="card-name" style="display: block; font-size: 11px; color: #ccc; margin-bottom: 5px; font-weight: bold;">CARDHOLDER NAME</label>
+                        <input type="text" id="card-name" placeholder="Enter your name" oninput="this.value = this.value.replace(/[^\p{L} ]+/gu, ''); clearPaymentError();" style="width: 100%; padding: 8px; border: 1px solid #444; border-radius: 5px; color: #fff; box-sizing: border-box;">
+                    </div>
+                    <label style="display: block; font-size: 11px; color: #bbb; margin-bottom: 4px; font-weight: bold; letter-spacing: 1px;">CARD NUMBER (5 DIGITS)</label>
+                    <input type="text" id="card-number" placeholder="12345" maxlength="5" style="letter-spacing: 3px;"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, ''); clearPaymentError();">
+                </div>
+                <div style="display: flex; gap: 12px;">
+                    <div style="flex: 1;">
+                        <label style="display: block; font-size: 11px; color: #bbb; margin-bottom: 4px; font-weight: bold; letter-spacing: 1px;">EXPIRY DATE</label>
+                        <input type="text" id="card-expiry" placeholder="MM/YY" maxlength="5" style="text-align: center;"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, ''); clearPaymentError();">
+                    </div>
+                    <div style="flex: 1;">
+                        <label style="display: block; font-size: 11px; color: #bbb; margin-bottom: 4px; font-weight: bold; letter-spacing: 1px;">CVV</label>
+                        <input type="password" id="card-cvv" placeholder="123" maxlength="3" style="text-align: center; letter-spacing: 3px;"
+                               oninput="this.value = this.value.replace(/[^0-9]/g, ''); clearPaymentError();">
+                    </div>
+                </div>
+                <div id="payment-error" style="color: #ff3333; font-size: 12px; margin-top: 12px; text-align: center; display: none; font-weight: bold; background: rgba(255, 51, 51, 0.1); padding: 6px; border-radius: 4px; border: 1px solid rgba(255, 51, 51, 0.3);"></div>
+            </div>
+            <!-- BLOK VOUCHERA -->
+            <div id="voucher-wrapper" style="margin-bottom: 15px; text-align: center;">
+                <input type="text" id="voucher-input" placeholder="Enter Code or Membership ID"
+                       style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #ff7a00; background: rgba(0,0,0,0.3); color: white; box-sizing: border-box; text-align: center;">
+                <button id="apply-voucher-btn" onclick="applyVoucher()"
+                        style="margin-top: 8px; padding: 6px 15px; background: #ff7a00; border: none; border-radius: 4px; color: white; font-weight: bold; cursor: pointer;">
+                    Apply Code
+                </button>
+            </div>
+            <!-- KONIEC BLOKU VOUCHERA -->
+
+
+            <div id="payment-status" class="status-container" style="min-height: auto; height: auto; margin-bottom: 10px; padding-bottom: 0;">
+                <p id="status-text" style="font-size: 15px; font-weight: normal; margin: 10px 0 4px 0;">Click below to simulate payment</p>
+                <div id="loading-spinner" class="spinner" style="display: none;"></div>
+            </div>
+
+            <div class="modal-buttons" style="display: flex; gap: 25px; justify-content: center;">
+                <button id="pay-btn" onclick="processSimulatedPayment()">Pay Now</button>
+                <button id="cancel-pay-btn" onclick="document.getElementById('card-name').value = ''; closePaymentModal();">Cancel</button>
+                <button id="success-close-btn" onclick="finalizeBookingUI()" style="display: none; background: #2e7d32; color: white;">Close & View Tickets</button>
+            </div>
+        </div>
+        </div>
+
+    <div id="loginModal" class="modal-overlay">
+
+        <div class="modal-content">
+            <h2 id="modalTitle">Register</h2>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <input type="text" id="username" placeholder="Name" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="button" id="toggle-pass" class="toggle-btn-style" onclick="togglePass('password')">👁️</button>
+                <div id="confirm-group" class="confirm-group">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                    <button type="button" id="toggle-pass2" class="toggle-btn-style" onclick="togglePass('confirmPassword')">👁️</button>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" id="submitBtn">Register</button>
+                    <button type="button" onclick="cancelPaymentProcess()">Cancel</button>
+                </div>
+            </form>
+                   <p id="toggleText" onclick="
+            const title = document.getElementById('modalTitle');
+            const btn = document.getElementById('submitBtn');
+              const confirm = document.getElementById('confirmPassword');
+
+          
+                       if (title.innerText === 'REGISTER') {
+                // PRZEŁĄCZAMY NA LOGOWANIE
+                title.innerText = 'Sign IN';
+                btn.innerText = 'Log In';
+                confirm.style.display = 'none'; // ukrywa pole Confirm Password
+    
+                // Ukryj przycisk oczka dla Confirm Password
+                document.getElementById('toggle-pass2').style.visibility = 'hidden'; 
+    
+                this.innerText = 'Don\'t have an account? Register';
+            } else {
+                // PRZEŁĄCZAMY NA REJESTRACJĘ
+                title.innerText = 'REGISTER';
+                btn.innerText = 'Register';
+                confirm.style.display = 'block'; // pokazuje pole Confirm Password
+    
+                // Pokaż przycisk oczka dla Confirm Password
+                document.getElementById('toggle-pass2').style.visibility = 'visible'; 
+    
+                this.innerText = 'Already have an account? Log in';
+            }
+        " style="cursor:pointer; color: blue; text-decoration: underline;">
+            Already have an account? Sign in
+        </p>
+                </div>
+            </div>
+
+
+
+
+
+    <script>
+
+        let currentTotalBase = 0; // To będzie trzymać cenę biletów + jedzenia
+        let lastKnownPrice = "0.00 €"; // Wklej to tutaj
+
+        const cinema = document.getElementById('cinema');
+        const movieSelect = document.getElementById('movie-details');
+        const count = document.getElementById('count');
+        const total = document.getElementById('total');
+        const seatsDetails = document.getElementById('seats-details');
+
+        function toggleSnacksDropdown(event) {
+            event.stopPropagation();
+            const container = document.getElementById('snacks-options-container');
+            container.classList.toggle('show');
+        }
+
+        function handleSnackClick(element, event) {
+            if (event.target.tagName !== 'INPUT') {
+                const checkbox = element.querySelector('input[type="checkbox"]');
+                checkbox.checked = !checkbox.checked;
+            }
+            updateSummary();
+        }
+
+        document.addEventListener('click', function (e) {
+            const container = document.getElementById('snacks-options-container');
+            const trigger = document.getElementById('snacks-select-trigger');
+            if (container && !container.contains(e.target) && e.target !== trigger) {
+                container.classList.remove('show');
+            }
+        });
+
+        function scrollDays(amount) {
+            const container = document.getElementById('days-container');
+            if (container) container.scrollLeft += amount;
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').style.display = 'none';
+           
+
+                // === WKLEJ TO TUTAJ ===
+                tempVouchers = null;
+                if (typeof updateSummary === 'function') {
+                    updateSummary();
+                }
+            }
+
+        
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const movieTitle = urlParams.get('movie') || 'The Amazing Spider-Man (2012)';
+            const movieTime = urlParams.get('time') || '21:30';
+            const moviePrice = parseFloat(urlParams.get('price')) || 15.00;
+            const cinemaName = urlParams.get('cinema') || 'Dublin';
+
+            const locationBadge = document.getElementById('location-badge');
+            if (locationBadge) {
+                locationBadge.innerText = cinemaName.replace(/%20/g, ' ');
+            }
+
+            const daysContainer = document.getElementById('days-container');
+            if (movieSelect) {
+                movieSelect.innerHTML = '';
+                if (daysContainer) daysContainer.innerHTML = '';
+                const daysOfWeek = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+                for (let i = 0; i < 7; i++) {
+                    const futureDate = new Date();
+                    futureDate.setDate(futureDate.getDate() + i);
+                    const dayName = daysOfWeek[futureDate.getDay()];
+                    const dayNum = String(futureDate.getDate()).padStart(2, '0');
+                    const monthNum = String(futureDate.getMonth() + 1).padStart(2, '0');
+                    const yr = futureDate.getFullYear();
+
+                    let fullDateText = `${dayName} (${dayNum}/${monthNum}/${yr})`;
+                    let badgeDayLabel = dayName;
+
+                    if (i === 0) { fullDateText = `Today (${dayNum}/${monthNum}/${yr})`; badgeDayLabel = 'Today'; }
+                    if (i === 1) { fullDateText = `Tomorrow (${dayNum}/${monthNum}/${yr})`; badgeDayLabel = 'Tomorrow'; }
+
+                    const option = document.createElement('option');
+                    option.value = moviePrice;
+                    option.textContent = `${movieTitle} - ${fullDateText}, ${movieTime} (${moviePrice.toFixed(2)} €)`;
+                    if (i === 0) option.selected = true;
+                    movieSelect.appendChild(option);
+
+                    const badge = document.createElement('div');
+                    badge.className = `day-badge${i === 0 ? ' active' : ''}`;
+                    badge.innerHTML = `<div style="font-size: 13px; color: #ffffff; font-weight: bold;">${badgeDayLabel}</div><div style="font-size: 13px; font-weight: bold; margin-top: 2px; color: #ffffff;">${dayNum}/${monthNum}</div>`;
+
+                    badge.addEventListener('click', () => {
+                        document.querySelectorAll('.day-badge').forEach(b => b.classList.remove('active'));
+                        badge.classList.add('active');
+                        movieSelect.selectedIndex = i;
+                        updateSummary();
+                    });
+                    if (daysContainer) daysContainer.appendChild(badge);
+                }
+            }
+
+            if (localStorage.getItem("isLoggedIn") === "true") {
+                const savedName = localStorage.getItem("username");
+                const savedPhone = localStorage.getItem("userPhone");
+                if (savedName) document.getElementById('userName').value = savedName;
+                if (savedPhone) document.getElementById('userPhone').value = savedPhone;
+            }
+
+            updateSummary();
+        });
+
+        cinema.addEventListener('click', (e) => {
+            if (e.target.classList.contains('seat') && !e.target.classList.contains('occupied')) {
+                // 1. Zaznaczamy/odznaczamy fotel
+                e.target.classList.toggle('selected');
+
+                // 2. TUTAJ DODAJ TĘ LINIKĘ:
+                // Wywołujemy funkcję, która przeliczy bilety + jedzenie + stan checkboxa
+                updateSummary();
+            }
+        });
+
+
+
+
+        function updateSummary() {
+            const movieInfoContainer = document.getElementById('selected-movie-info');
+            if (movieInfoContainer && movieSelect && movieSelect.options[movieSelect.selectedIndex]) {
+                let currentText = movieSelect.options[movieSelect.selectedIndex].text;
+                let cleanText = currentText.replace(/\s*\(\d+(\.\d+)?\s*€\)/, '');
+                movieInfoContainer.innerText = cleanText;
+            }
+
+            const selectedSeats = document.querySelectorAll('#cinema .seat.selected');
+            const selectedSeatsCount = selectedSeats.length;
+            const ticketPrice = movieSelect && movieSelect.options[movieSelect.selectedIndex] ? parseFloat(movieSelect.value) : 15.00;
+
+            const totalTicketsPrice = selectedSeatsCount * ticketPrice;
+            let snacksPrice = 0.00;
+
+            // Zbieranie cen jedzenia
+            document.querySelectorAll('.qty-display').forEach(input => {
+                let qty = parseInt(input.value) || 0;
+                let price = parseFloat(input.getAttribute('data-price')) || 0;
+                snacksPrice += (qty * price);
+            });
+
+            // --- CZYŚCIMY LOGIKĘ ---
+            // Usunąłem stąd wszelkie total.innerText = ... (to musi być na samym końcu!)
+            // Upewnij się, że nie masz tutaj zmiennej 'selectedSnacksNames' jeśli jej nie zadeklarowałeś wcześniej.
+
+            count.innerText = selectedSeatsCount;
+
+            if (selectedSeatsCount === 0) {
+                if (seatsDetails) seatsDetails.innerText = "None";
+            } else {
+                const seatsArray = Array.from(selectedSeats).map(seat => {
+                    const row = seat.getAttribute('data-row');
+                    const num = seat.innerText.trim();
+                    return `${row}-${num}`;
+                });
+                if (seatsDetails) seatsDetails.innerText = seatsArray.join(', ');
+            }
+
+            // --- FINALNE OBLICZENIA I AKTUALIZACJA WIDOKU ---
+            const ticketsTotalContainer = document.getElementById('tickets-total');
+            const foodTotalContainer = document.getElementById('food-total');
+            const usePointsCheckbox = document.getElementById('use-points-checkbox');
+            const totalElement = document.getElementById('total');
+
+            // Obliczenie ceny końcowej za jedzenie
+            let finalSnacksPrice = snacksPrice;
+            if (usePointsCheckbox && usePointsCheckbox.checked) {
+                finalSnacksPrice = 0;
+            }
+
+            // Aktualizacja tekstu biletów
+            if (ticketsTotalContainer) {
+                ticketsTotalContainer.innerText = totalTicketsPrice.toFixed(2) + ' €';
+            }
+
+            // Aktualizacja tekstu jedzenia
+            if (foodTotalContainer) {
+                if (usePointsCheckbox && usePointsCheckbox.checked) {
+                    foodTotalContainer.innerText = " Paying with points 0.00 €";
+                } else {
+                    foodTotalContainer.innerText = snacksPrice.toFixed(2) + ' €';
+                }
+            }
+
+            // Aktualizacja łącznej sumy
+            // Wewnątrz updateSummary(), znajdź sekcję aktualizacji totalElement i zamień na to:
+            if (totalElement) {
+                let finalTotal = totalTicketsPrice + (usePointsCheckbox && usePointsCheckbox.checked ? 0 : snacksPrice);
+                totalElement.innerText = finalTotal.toFixed(2) + ' €';
+                lastKnownPrice = totalElement.innerText; // Dopisujesz to tutaj!
+            }
+        }
+
+
+
+
+
+        
+
+        function submitReservation() {
+            // Tworzymy tymczasową kopię voucherów na czas otwartego okna (localStorage nie jest ruszany!)
+            tempVouchers = JSON.parse(localStorage.getItem('myVouchers')) || [];
+            const currentUser = localStorage.getItem('username');
+            const selectedSeatsCount = document.querySelectorAll('#cinema .seat.selected').length;
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+           
+            // --- BARDZO BEZPIECZNE SPRAWDZENIE CZASU ---
+
+            const now = new Date();
+            // Pobieramy nagłówek z datą seansu (np. "Monty Python ... - Tomorrow (02/07), 20:15")
+            const dateInfoElement = document.querySelector('h2, .movie-info-header'); // Dopasuj selektor do nagłówka
+            // Jeśli nie znasz dokładnego selektora, szukamy po prostu tekstu w stronie:
+            const fullHeaderText = document.body.innerText;
+
+            // Wyciągamy godzinę z URL (to już masz)
+            const urlParams = new URLSearchParams(window.location.search);
+            const showTime = urlParams.get('time');
+
+            if (showTime) {
+                const [showHour, showMinute] = showTime.split(':').map(Number);
+
+                // Tworzymy datę seansu z nagłówka (np. 02/07)
+                // Jeśli nagłówek zawiera datę w formacie (DD/MM), wyciągamy ją:
+                const dateMatch = fullHeaderText.match(/\((\d{2}\/\d{2})\)/);
+
+                if (dateMatch) {
+                    const [day, month] = dateMatch[1].split('/').map(Number);
+                    const showDate = new Date(now.getFullYear(), month - 1, day);
+
+                    // Sprawdzamy czy seans jest DZISIAJ
+                    const isToday = (showDate.getDate() === now.getDate() && showDate.getMonth() === now.getMonth());
+
+                    // Blokujemy tylko, jeśli to dzisiaj ORAZ godzina już minęła
+                    if (isToday) {
+                        if (now.getHours() > showHour || (now.getHours() === showHour && now.getMinutes() >= showMinute)) {
+                            alert("Sorry, this showtime has already passed. Please select a later time.");
+                            return;
+                        }
+                    }
+                }
+            }
+// -----------------------------------------------------------
+    // -------------------------------------------------
+
+            // 1. Walidacja
+            if (selectedSeatsCount === 0) { alert('Please select your seat!'); return; }
+            if (!name || name.trim() === "") { alert('Please enter your name!'); return; }
+            if (name.trim().length < 3) { alert('Please enter at least 3 letters of your name!'); return; }
+            if (phone.trim().length < 4) { alert('Please enter at least 4 digits of your phone number!'); return; }
+
+            // 2. Pobierz ceny
+            let ticketsTotal = parseFloat(document.getElementById('tickets-total').innerText) || 0;
+            let snacksTotal = parseFloat(document.getElementById('food-total').innerText) || 0;
+
+            // 3. Logika punktów
+            const usePointsCheckbox = document.getElementById('use-points-checkbox');
+
+            if (usePointsCheckbox && usePointsCheckbox.checked) {
+                if (!currentUser) {
+                    alert("Please Sign in or Register to use points!");
+                    setTimeout(function () {
+                        document.getElementById('loginModal').style.display = 'flex';
+                    }, 2000);
+
+
+                    // KONIEC - tu funkcja musi się zakończyć
+                    return;
+                }
+
+
+
+
+                let pointsRequired = 0;
+                document.querySelectorAll('.snack-item').forEach(item => {
+                    const qty = parseInt(item.querySelector('.qty-display').value) || 0;
+                    const ptsPerItem = parseInt(item.getAttribute('data-points')) || 0;
+                    pointsRequired += (qty * ptsPerItem);
+                });
+
+                let myPts = parseInt(localStorage.getItem('points_' + currentUser)) || 0;
+                if (myPts < pointsRequired) {
+                    alert("Not enough points! You have " + myPts + ", needed " + pointsRequired);
+                    return;
+                }
+
+                localStorage.setItem('pending_points_use', pointsRequired);
+                snacksTotal = 0;
+            } else {
+                localStorage.removeItem('pending_points_use');
+            }
+
+            // 4. RESET UI (Zamiast doklejać, czyścimy tu, gdzie modal startuje)
+            document.getElementById('card-form-wrapper').style.display = 'block';
+            document.getElementById('loading-spinner').style.display = 'none';
+            document.getElementById('pay-btn').style.display = 'inline-block';
+            document.getElementById('cancel-pay-btn').style.display = 'inline-block';
+            const successBtn = document.getElementById('success-close-btn');
+            if (successBtn) successBtn.style.display = 'none';
+            const statusText = document.getElementById('status-text');
+           
+            document.getElementById('card-number').value = '';
+            document.getElementById('card-expiry').value = '';
+            document.getElementById('card-cvv').value = '';
+            const errorDisplay = document.getElementById('payment-error');
+            if (errorDisplay) {
+                errorDisplay.innerText = '';         // Czyścimy tekst
+                errorDisplay.style.display = 'none'; // Ukrywamy czerwone tło
+            } 
+                // ...wewnątrz funkcji submitReservation, przed samym otwarciem modala:
+            resetPaymentModalUI(); // <--- DODAJ TO TUTAJ
+            document.getElementById('voucher-wrapper').style.display = 'block';
+
+            // 5. Otwarcie modala
+            let totalPrice = (ticketsTotal + snacksTotal).toFixed(2);
+            const payAmountEl = document.getElementById('pay-amount');
+            if (payAmountEl) {
+                payAmountEl.style.display = 'inline-block'; // upewniamy się, że element jest widoczny
+                payAmountEl.innerText = totalPrice + " €";
+                if (payAmountEl.parentElement) {
+                    payAmountEl.parentElement.style.display = 'block';
+                }
+            }
+            
+            document.getElementById('payment-modal').style.display = 'flex';
+        }
+        function processSimulatedPayment() {
+            const cardNameInput = document.getElementById('card-name');
+            const cardNumInput = document.getElementById('card-number');
+            const cardExpiryInput = document.getElementById('card-expiry');
+            const cardCvvInput = document.getElementById('card-cvv');
+            const errorDiv = document.getElementById('payment-error');
+
+            // 1. Pobieramy kwotę NA POCZĄTKU, żeby wiedzieć, czy musimy sprawdzać kartę
+            const totalText = document.getElementById('total').innerText;
+            const totalAmount = parseFloat(totalText.replace(' €', '').replace(',', '.'));
+            if (totalAmount <= 0) {
+                console.log("Wykryto kwotę 0, finalizuję bez karty...");
+                if (tempVouchers) {
+                    localStorage.setItem('myVouchers', JSON.stringify(tempVouchers));
+                    localStorage.removeItem('myVouchers_backup');
+                    tempVouchers = null;
+                }
+                if (appliedMembershipCode && tempMemberships) {
+                    localStorage.setItem('moviePlanetMemberships', JSON.stringify(tempMemberships));
+                }
+                appliedMembershipCode = null;
+                tempMemberships = null;
+                appliedMembershipCode = null;
+                tempMemberships = null;
+
+
+                finalizeBookingUI();
+                return; // To zatrzyma resztę kodu i nie "rozsypie" reszty systemu
+            }
+
+
+
+
+            // 2. WALIDACJA KARTY - TYLKO JEŚLI KWOTA > 0
+            if (totalAmount > 0) {
+                // --- WALIDACJA DATY ---
+                const expiryValue = cardExpiryInput.value;
+                if (expiryValue.includes('/')) {
+                    const [m, y] = expiryValue.split('/').map(Number);
+                    if (m < 1 || m > 12) {
+                        errorDiv.innerText = "Error: Invalid month (01-12).";
+                        errorDiv.style.display = "block";
+                        return;
+                    }
+                    // --- WALIDACJA IMIENIA ---
+                    if (!cardNameInput || cardNameInput.value.trim().length < 3) {
+                        errorDiv.innerText = "Error: Please enter Cardholder Name (min. 3 characters).";
+                        errorDiv.style.display = "block";
+                        return;
+                    }
+                    const now = new Date();
+                    const expiryDateObj = new Date(2000 + y, m - 1);
+                    const minValidDate = new Date(now.getFullYear(), now.getMonth() + 2);
+                    if (expiryDateObj < minValidDate) {
+                        errorDiv.innerText = "Card expired or expires too soon (needs 2 months).";
+                        errorDiv.style.display = "block";
+                        return;
+                    }
+                }
+                // Pozostałe walidacje karty
+                if (cardNumInput.value.length !== 5) {
+                    errorDiv.innerText = "Error: Please enter a valid 5-digit card number.";
+                    errorDiv.style.display = "block";
+                    return;
+                }
+                if (cardExpiryInput.value.length !== 5 || !cardExpiryInput.value.includes('/')) {
+                    errorDiv.innerText = "Error: Please enter a valid expiry date (MM/YY).";
+                    errorDiv.style.display = "block";
+                    return;
+                }
+                if (cardCvvInput.value.length !== 3) {
+                    errorDiv.innerText = "Error: Please enter a valid 3-digit CVV.";
+                    errorDiv.style.display = "block";
+                    return;
+                }
+            }
+
+            // 3. Przygotowanie UI (Twój kod)
+            document.getElementById('card-form-wrapper').style.display = 'none';
+            document.getElementById('payment-card-icons').style.display = 'none';
+            document.getElementById('pay-btn').style.display = 'none';
+            document.getElementById('cancel-pay-btn').style.display = 'none';
+            document.getElementById('loading-spinner').style.display = 'block';
+            document.getElementById('voucher-wrapper').style.display = 'none';
+
+            const statusText = document.getElementById('status-text');
+            statusText.innerText = "Processing...";
+            statusText.style.color = "#ffffff";
+
+
+            setTimeout(() => {
+                document.getElementById('loading-spinner').style.display = 'none';
+                document.querySelector('.modal-amount').style.display = 'none';
+               
+
+                // 4. Obsługa vouchera i członkostwa
+                if (tempMemberships) {
+                    localStorage.setItem('moviePlanetMemberships', JSON.stringify(tempMemberships));
+                    tempMemberships = null;
+                }
+                appliedMembershipCode = null;
+
+                if (tempVouchers) {
+                    localStorage.setItem('myVouchers', JSON.stringify(tempVouchers));
+                    localStorage.removeItem('myVouchers_backup'); // Usuwamy backup, bo płatność przeszła pomyślnie!
+                    tempVouchers = null;
+                }
+                // 5. Jeśli zero - pomijamy logikę punktów i drukujemy bilet
+                if (totalAmount <= 0) {
+                    console.log("Kwota 0 - wymuszam finalizację!");
+                    finalizeBookingUI();
+                    return;
+                }
+
+                // 6. Reszta Twojej logiki punktów (dla płatności kartą)
+                const currentUser = localStorage.getItem("username");
+                statusText.style.fontSize = "20px";
+                statusText.style.fontWeight = "bold";
+
+                if (currentUser) {
+                    const pendingPoints = parseInt(localStorage.getItem('pending_points_use')) || 0;
+                    let currentBalance = parseInt(localStorage.getItem("points_" + currentUser)) || 0;
+                    let pointsToAdd = Math.floor(totalAmount);
+                    let finalPoints = currentBalance - pendingPoints + pointsToAdd;
+                    localStorage.setItem("points_" + currentUser, finalPoints);
+                    localStorage.removeItem('pending_points_use');
+                    if (typeof updateHeader === 'function') updateHeader();
+
+                    let pointsDetailsText = pendingPoints > 0 ? `Used: ${pendingPoints} pts.<br>Earned: ${pointsToAdd} pts.` : `Earned: ${pointsToAdd} pts.`;
+                    statusText.innerHTML = `PAYMENT SUCCESSFUL<br><div style="font-size: 16px; color: #4CAF50;">🎉 Success!<br>${pointsDetailsText}<br>NEW BALANCE: ${finalPoints} pts.</div>`;
+                } else {
+                    statusText.innerHTML = `PAYMENT SUCCESSFUL<br><div style="font-size: 16px; color: #4CAF50;">(Guest account)</div>`;
+                }
+
+                document.getElementById('success-close-btn').style.display = 'inline-block';
+               
+            }, 2000);
+
+        }
+        function downloadTicketFile(name, phone, movieInfo, seats, price, cinemaLocation, selectedSnacksText) {
+            // Pobieramy parametry z paska adresu URL
+            const urlParams = new URLSearchParams(window.location.search);
+            let screenNo = urlParams.get('screen') || urlParams.get('screenNo');
+
+            // Jeśli z jakiegoś powodu parametr nie istnieje w URL, funkcja przypisze domyślny Screen 2
+            if (!screenNo) {
+                screenNo = "2";
+            }
+            const ticketDate = new Date().toLocaleDateString('en-GB');
+            const ticketContent = `========================================
+                           MOVIE PLANET TICKET CONFIRMATION
+========================================
+Cinema Location: ${cinemaLocation}
+Movie Details:   ${movieInfo}
+Screen Number:   Screen ${screenNo}
+Customer Name:   ${name}
+Phone Number:    ${phone}
+Selected Seats:  ${seats}
+Snacks ordered:  ${selectedSnacksText}
+Booking Date:    ${ticketDate}
+Total Price:     ${price}
+Status:          PAID & CONFIRMED
+========================================
+Thank you for booking with Movie Planet!
+Show this ticket at the entrance.`;
+            
+            const blob = new Blob([ticketContent], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Ticket_${name.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function finalizeBookingUI() {
+            const name = document.getElementById('userName').value;
+            const phone = document.getElementById('userPhone').value;
+            const movieInfo = movieSelect && movieSelect.options[movieSelect.selectedIndex]
+                ? movieSelect.options[movieSelect.selectedIndex].text.replace(/\s*\(\d+(\.\d+)?\s*€\)/, '')
+                : "Selected Movie";
+            const seatsText = seatsDetails.innerText;
+            const cinemaLocation = document.getElementById('location-badge') ? document.getElementById('location-badge').innerText : "Movie Planet Cinema";
+
+            // Używamy zmiennej, która "pamięta" cenę
+            const priceValue = lastKnownPrice;
+
+            let selectedSnacksList = [];
+            document.querySelectorAll('.snack-item').forEach(item => {
+                const qtyInput = item.querySelector('.qty-display');
+                const qty = qtyInput ? parseInt(qtyInput.value) : 0;
+                if (qty > 0) {
+                    let name = item.querySelector('span').innerText.split('(')[0].trim();
+                    selectedSnacksList.push(name + " x" + qty);
+                }
+            });
+            let selectedSnacksText = selectedSnacksList.length > 0 ? selectedSnacksList.join(', ') : "None";
+
+            downloadTicketFile(name, phone, movieInfo, seatsText, priceValue, cinemaLocation, selectedSnacksText);
+            resetPaymentInputs();
+            resetBookingForm();
+            closePaymentModal();
+        }
+        function resetPaymentInputs() {
+            const nameInput = document.getElementById('cardholder-name') || document.querySelector('#payment-modal input[placeholder*="name" i]');
+            const cardInput = document.getElementById('card-number');
+            const expiryInput = document.getElementById('card-expiry');
+            const cvvInput = document.getElementById('card-cvv');
+            const voucherInput = document.getElementById('voucher-input');
+            const errorDiv = document.getElementById('payment-error');
+
+            if (nameInput) nameInput.value = '';
+            if (cardInput) cardInput.value = '';
+            if (expiryInput) expiryInput.value = '';
+            if (cvvInput) cvvInput.value = '';
+            if (voucherInput) {
+                voucherInput.value = '';
+                voucherInput.disabled = false;
+            }
+            if (errorDiv) errorDiv.textContent = '';
+        }
+
+
+
+        // Ta funkcja musi być OSOBNO, poza finalizeBookingUI
+        function resetBookingForm() {
+            // Resetuj przekąski
+            document.querySelectorAll('.qty-display').forEach(input => input.value = 0);
+            const trigger = document.getElementById('snacks-select-trigger');
+            if (trigger) trigger.innerText = "None selected";
+            document.querySelectorAll('#snacks-options-container input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+            // Resetuj fotele
+            document.querySelectorAll('#cinema .seat.selected').forEach(seat => {
+                seat.classList.remove('selected');
+                seat.classList.add('occupied');
+            });
+
+            // Resetuj sumę
+            updateSummary();
+        }
+        function adjustQty(btn, delta, price) {
+            event.stopPropagation();
+            const container = btn.parentElement;
+            const input = container.querySelector('.qty-display');
+            let val = parseInt(input.value) + delta;
+            if (val < 0) val = 0;
+            input.value = val;
+
+            // Wymuszamy przeliczenie Twojej głównej funkcji updateSummary
+            if (typeof updateSummary === 'function') {
+                updateSummary();
+
+
+
+            }
+
+
+        }
+        function updateSnackTriggerText() {
+            let selectedNames = [];
+            document.querySelectorAll('.snack-item').forEach(item => {
+                const qty = parseInt(item.querySelector('.qty-display').value) || 0;
+                if (qty > 0) {
+                    let name = item.querySelector('.snack-info').innerText.split('(')[0].trim();
+                    selectedNames.push(name + " x" + qty);
+                }
+            });
+
+            const trigger = document.getElementById('snacks-select-trigger');
+            if (trigger) {
+                // Jeśli lista jest pusta, dajemy "None selected", jeśli nie - join z przecinkiem
+                trigger.innerText = selectedNames.length > 0 ? selectedNames.join(', ') : "None selected";
+            }
+        }
+
+
+
+
+
+
+
+        document.getElementById('snacks-options-container').addEventListener('click', function (e) {
+            // Jeśli kliknięto w przycisk zmiany ilości
+            if (e.target.classList.contains('qty-btn')) {
+                // Po krótkim opóźnieniu, żeby liczby zdążyły się zmienić, przelicz food total
+                setTimeout(calculateSnacksOnly, 100);
+            }
+        });
+
+        // Ta funkcja wyliczy cenę za jedzenie na podstawie Twoich nowych przycisków
+        function calculateSnacksOnly() {
+            let snacksPrice = 0.00;
+            document.querySelectorAll('.qty-display').forEach(input => {
+                let qty = parseInt(input.value) || 0;
+                let price = parseFloat(input.getAttribute('data-price')) || 0;
+                snacksPrice += (qty * price);
+            });
+            return snacksPrice;
+        }
+
+        // Nadpisujemy Twoją funkcję zmiany ilości, żeby po zmianie
+        // nie tylko zmieniała cyfrę, ale i aktualizowała cenę końcową
+        function adjustQty(btn, delta, price) {
+            event.stopPropagation();
+            const input = btn.parentElement.querySelector('.qty-display');
+            let val = parseInt(input.value) + delta;
+            if (val < 0) val = 0;
+            input.value = val;
+            setTimeout(() => {
+                if (typeof updateSummary === 'function') {
+                    updateSummary();
+                }
+            }, 50);
+
+            // --- NOWY KOD DO AKTUALIZACJI NAPISU ---
+            let selectedText = [];
+            document.querySelectorAll('.snack-item').forEach(item => {
+                // ... (usuń wszystko aż do końca tej pętli)
+            });
+
+
+            const trigger = document.getElementById('snacks-select-trigger');
+            if (trigger) {
+                trigger.innerText = selectedText.length > 0 ? selectedText.join(', ') : "None selected";
+            }
+            // ---------------------------------------
+
+            // Przeliczanie cen (Twoja obecna funkcja)
+            if (typeof updateSummary === 'function') {
+                updateSummary();
+
+
+
+            }
+
+            // Pobieramy cenę za jedzenie
+            let foodTotal = calculateSnacksOnly();
+
+            // Aktualizujemy wyświetlacz ceny za jedzenie
+            const foodTotalDisplay = document.getElementById('food-total');
+            if (foodTotalDisplay) {
+                foodTotalDisplay.innerText = foodTotal.toFixed(2) + ' €';
+            }
+
+            // Aktualizujemy całkowitą cenę (Bilety + Jedzenie)
+            // Pobieramy aktualną cenę biletów z Twojego systemu (id='tickets-total')
+            const ticketTotalDisplay = document.getElementById('tickets-total');
+            let ticketTotal = ticketTotalDisplay ? parseFloat(ticketTotalDisplay.innerText) : 0;
+
+            const finalTotal = document.getElementById('total');
+            if (finalTotal) {
+                finalTotal.innerText = (ticketTotal + foodTotal).toFixed(2) + ' €';
+            }
+        }
+
+        document.querySelectorAll('.qty-container button').forEach(button => {
+            button.addEventListener('click', () => {
+                setTimeout(() => {
+                    let selectedText = [];
+                    document.querySelectorAll('.snack-item').forEach(item => {
+                        const qty = parseInt(item.querySelector('.qty-display').value) || 0;
+                        if (qty > 0) {
+                            // UWAGA: Szukamy SPAN, bo tam jest nazwa!
+                            let nameSpan = item.querySelector('span');
+                            if (nameSpan) {
+                                let name = nameSpan.innerText.split('(')[0].trim();
+                                selectedText.push(name + " x" + qty);
+                            }
+                        }
+                    });
+
+                    const trigger = document.getElementById('snacks-select-trigger');
+                    if (trigger) {
+                        trigger.innerText = selectedText.length > 0 ? selectedText.join(', ') : "None selected";
+                    }
+                }, 10);
+            });
+        });
+
+        function refreshSnackDisplay() {
+            let selectedNames = [];
+
+            // Pętla po wszystkich inputach ilości
+            document.querySelectorAll('.qty-display').forEach(input => {
+                let qty = parseInt(input.value) || 0;
+
+                if (qty > 0) {
+                    let row = input.closest('.snack-item');
+
+                    // Pobieramy pierwszy span (tam gdzie jest nazwa)
+                    // Używamy .split('(')[0].trim(), aby odciąć wszystko od nawiasu w lewo
+                    let name = row.querySelector('span').innerText.split('(')[0].trim();
+
+                    selectedNames.push(name + " x" + qty);
+                }
+            });
+
+            // Aktualizacja tekstu w pasku wyboru
+            const trigger = document.getElementById('snacks-select-trigger');
+            if (trigger) {
+                if (selectedNames.length > 0) {
+                    selectedNames.join(' | ')
+                } else {
+                    trigger.innerText = "None selected"; // Lub Twój tekst domyślny
+                }
+            }
+        }
+
+
+        function resetAllSnacks() {
+            // 1. Ustawiamy wszystkie liczniki na 0
+            document.querySelectorAll('.qty-display').forEach(input => input.value = 0);
+
+            // 2. Odznaczamy wszystkie checkboxy (jeśli używasz ich w logice)
+            document.querySelectorAll('.snack-item input[type="checkbox"]').forEach(cb => cb.checked = false);
+
+            // 3. Resetujemy tekst na przycisku głównym
+            document.getElementById('snacks-select-trigger').innerText = "None selected";
+
+            // 4. Zamykamy okno wyboru (opcjonalnie)
+            document.getElementById('snacks-options-container').classList.remove('show');
+
+            // 5. Najważniejsze: wywołujemy Twoją funkcję przeliczającą ceny
+            updateSummary();
+        }
+
+
+        function updateGlobalHeaderPoints() {
+            const currentUser = localStorage.getItem("username") || "Guest";
+            const storageKey = "points_" + currentUser;
+            const currentPoints = localStorage.getItem(storageKey) || 0;
+            const pointsDisplay = document.getElementById('userNameDisplay');
+
+            if (pointsDisplay) {
+                pointsDisplay.innerText = currentUser + " | " + currentPoints + " pts";
+            }
+        }
+
+        // Ta funkcja zadba o to, żeby punkty wyświetliły się poprawnie zaraz po załadowaniu
+        window.addEventListener('load', function () {
+            const user = localStorage.getItem('username');
+            const ptsDisplay = document.getElementById('user-points-display');
+
+            if (user && ptsDisplay) {
+                // UŻYJ TEGO SAMEGO KLUCZA, CO W INNYCH PLIKACH
+                const pts = localStorage.getItem('points_' + user) || 0;
+                ptsDisplay.innerText = pts;
+                console.log("Załadowano punkty dla " + user + ": " + pts);
+            } else {
+                console.warn("Nie znaleziono użytkownika w localStorage!");
+            }
+        });
+
+        document.getElementById('use-points-checkbox').addEventListener('change', function () {
+            // Nie licz nic samemu! Po prostu zawołaj "główny silnik" przeliczania
+            updateSummary();
+        });
+
+        function addPointsForPurchase(amount) {
+            const currentUser = localStorage.getItem('username');
+
+            if (!currentUser) {
+                alert("Zarejestruj się, aby zarabiać punkty!");
+                return; // Przerywa naliczanie
+            }
+
+            // Tu Twoja dotychczasowa logika naliczania punktów
+            updatePoints(Math.floor(amount * 0.1));
+        }
+
+        window.addEventListener('storage', (event) => {
+            // Jeśli zmieniło się 'isLoggedIn' lub 'username'
+            if (event.key === 'isLoggedIn' || event.key === 'username') {
+                updateAuthUI(); // Funkcja, którą zaraz stworzymy
+            }
+            // Jeśli zmieniły się punkty
+            if (event.key === 'userPoints') {
+                const display = document.getElementById('user-points-display');
+                if (display) display.innerText = localStorage.getItem('userPoints') || 0;
+            }
+        });
+
+
+
+
+        // 1. Zmień nasłuchiwacz w Seats.html, żeby patrzył na "points_" + user
+        window.addEventListener('storage', (event) => {
+            const user = localStorage.getItem('username');
+            // Nasłuchuj na konkretny klucz punktów tego użytkownika
+            if (event.key === 'points_' + user) {
+                const display = document.getElementById('user-points-display');
+                if (display) {
+                    display.innerText = event.newValue || 0;
+                    console.log("Zaktualizowano punkty w rezerwacji na: " + event.newValue);
+                }
+            }
+            // Dodatkowo odśwież nagłówek
+            if (event.key === 'isLoggedIn' || event.key === 'username') {
+                updateHeader();
+            }
+        });
+
+        // 2. Dodaj to do DOMContentLoaded w Seats.html, żeby punkty wczytały się od razu
+        document.addEventListener("DOMContentLoaded", () => {
+            const user = localStorage.getItem('username');
+            const ptsDisplay = document.getElementById('user-points-display');
+            if (user && ptsDisplay) {
+                // POBIERZ Z TEGO SAMEGO KLUCZA CO W AUTH.JS
+                ptsDisplay.innerText = localStorage.getItem('points_' + user) || 0;
+            }
+            updateHeader();
+        });
+
+        // Bezpieczne zabezpieczenie pól formularza
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardNumber = document.getElementById('card-number');
+            const cardExpiry = document.getElementById('card-expiry');
+            const cardCvv = document.getElementById('card-cvv');
+
+            // Blokada liter dla numeru karty
+            cardNumber.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            });
+
+            // Blokada liter dla CVV
+            cardCvv.addEventListener('input', (e) => {
+                e.target.value = e.target.value.replace(/[^0-9]/g, '');
+            });
+
+            // Automatyczne formatowanie daty
+            // Używamy tego w Seats.html zamiast Twojego obecnego kodu
+            const expiryField = document.getElementById('card-expiry');
+
+            if (expiryField) {
+                expiryField.addEventListener('input', function (e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length > 2) {
+                        e.target.value = value.substring(0, 2) + '/' + value.substring(2, 4);
+                    } else {
+                        e.target.value = value;
+                    }
+                });
+            }
+        });
+
+        // Ta funkcja zaktualizuje pole imienia i punktów bez odświeżania strony
+        function syncUserSession() {
+            const currentUser = localStorage.getItem('username');
+            const userNameInput = document.getElementById('userName'); // ID Twojego pola imienia
+            const pointsDisplay = document.getElementById('user-points-display');
+            const pointsCheckbox = document.getElementById('use-points-checkbox');
+            const pointsLabel = document.querySelector('label[for="use-points-checkbox"]');
+
+            if (userNameInput) {
+                // Jeśli jest użytkownik, wpisz imię, jeśli nie - wyczyść pole
+                userNameInput.value = currentUser ? currentUser : "";
+            }
+
+            // Aktualizacja punktów w UI
+            const points = localStorage.getItem('points_' + currentUser) || "0";
+            if (pointsDisplay) pointsDisplay.innerText = points;
+
+            // Opcjonalne: jeśli użytkownik się wylogował, odznacz checkbox
+            if (!currentUser && pointsCheckbox) {
+                pointsCheckbox.checked = false;
+            }
+        }
+
+        // 1. Uruchom funkcję od razu przy ładowaniu strony
+        window.addEventListener('load', syncUserSession);
+
+        // 2. Aktywny nasłuchiwacz: reaguje natychmiast na zmiany w innych kartach
+        window.addEventListener('storage', (event) => {
+            // Jeśli zmienił się klucz 'username' lub klucz punktów - odśwież UI
+            if (event.key === 'username' || event.key.startsWith('points_')) {
+                syncUserSession();
+            }
+        });
+
+        // Dodaj to na samym dole pliku, obok innych Twoich funkcji
+        
+        function showLoginModal() {
+            const modal = document.getElementById('loginModal');
+            if (modal) {
+                modal.style.setProperty('display', 'flex', 'important');
+                console.trace("Ktoś wywołał showLoginModal!");
+            } else {
+                console.error("BŁĄD: Nie znaleziono elementu o ID 'loginModal'. Czy on na pewno istnieje w tym pliku HTML?");
+            }
+        }
+       
+        function switchMode() {
+            const modalTitle = document.getElementById('modalTitle');
+            const submitBtn = document.getElementById('submitBtn');
+            const confirmInput = document.getElementById('confirmPassword');
+            const toggleText = document.getElementById('toggleText');
+
+            if (modalTitle.innerText === "Register") {
+                // Przełącz na LOGOWANIE
+                modalTitle.innerText = "Log in";
+                submitBtn.innerText = "Sign in";
+                confirmInput.style.display = 'none'; // Ukrywamy "Confirm Password"
+                confirmInput.required = false;
+                toggleText.innerText = "Don't have an account? Register";
+            } else {
+                // Przełącz na REJESTRACJĘ
+                modalTitle.innerText = "Register";
+                submitBtn.innerText = "Register";
+                confirmInput.style.display = 'block'; // Pokazujemy "Confirm Password"
+                confirmInput.required = true;
+                toggleText.innerText = "Already have an account? Log in";
+            }
+        }
+        function resetPaymentModalUI() {
+            tempVouchers = null; // Anuluje wszelkie tymczasowe zmiany po wciśnięciu Cancel
+            // 1. Reset widoczności formularza karty i przycisków
+            appliedMembershipCode = null;
+            tempMemberships = null;
+            const cardForm = document.getElementById('card-form-wrapper');
+            if (cardForm) cardForm.style.display = 'block';
+
+            const payBtn = document.getElementById('pay-btn');
+            if (payBtn) payBtn.style.display = 'inline-block';
+
+            const cancelBtn = document.getElementById('cancel-pay-btn');
+            if (cancelBtn) cancelBtn.style.display = 'inline-block';
+
+            
+
+            // 3. Reset pola input i przycisku vouchera
+            const voucherInput = document.getElementById('voucher-input');
+            if (voucherInput) {
+                voucherInput.value = '';
+                voucherInput.disabled = false;
+                voucherInput.placeholder = "Enter Code or Membership ID";
+            }
+
+            const applyBtn = document.getElementById('apply-voucher-btn');
+            if (applyBtn) {
+                applyBtn.disabled = false;
+                applyBtn.style.opacity = "1";
+                applyBtn.style.pointerEvents = "auto";
+                applyBtn.innerText = "Apply Code";
+            }
+            // Reset statusu do domyślnego komunikatu przed płatnością (nie ukrywamy go!)
+            // Reset statusu do domyślnego komunikatu przed płatnością
+            const statusText = document.getElementById('status-text');
+            if (statusText) {
+                statusText.style.display = 'block';
+                statusText.innerHTML = "Click below to simulate payment";
+            }
+
+            // 4. Czyszczenie pól karty
+            const cardNumber = document.getElementById('card-number');
+            if (cardNumber) cardNumber.value = '';
+
+            const cardExpiry = document.getElementById('card-expiry');
+            if (cardExpiry) cardExpiry.value = '';
+
+            const cardCvv = document.getElementById('card-cvv');
+            if (cardCvv) cardCvv.value = '';
+        }
+
+
+
+
+        
+
+
+        function clearPaymentError() {
+            const errorDiv = document.getElementById('payment-error');
+            if (errorDiv) {
+                errorDiv.style.display = "none";
+            }
+        }
+        
+        // Wewnątrz Twojego skryptu onclick w HTML:
+        const confirmGroup = document.getElementById('confirm-group');
+
+        if (title.innerText === 'REGISTER') {
+            // ... reszta kodu ...
+            confirmGroup.style.display = 'none'; // To ukryje pole I przycisk
+        } else {
+            // ... reszta kodu ...
+            confirmGroup.style.display = 'block'; // To pokaże pole I przycisk
+        }
+
+
+        document.getElementById('use-points-checkbox').addEventListener('change', function () {
+            if (this.checked) {
+                const currentUser = localStorage.getItem('username');
+                if (!currentUser) {
+                    alert("Please Sign in or Register to use points!");
+                    this.checked = false;
+
+                    // TRY-CATCH sprawi, że nawet jeśli gdzieś w kodzie jest błąd typu 'title is not defined',
+                    // to nasza instrukcja otwarcia modala i tak się wykona.
+                    try {
+                        document.getElementById('loginModal').style.display = 'flex';
+                    } catch (e) {
+                        console.error("Błąd przy otwieraniu modala:", e);
+                    }
+                }
+            }
+        });
+        // Dodaj to na samym dole swojego pliku JS, żeby mieć pewność, że zadziała
+        window.showLoginModal = function () {
+            const modal = document.getElementById('loginModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                console.log("Modal powinien być widoczny");
+            } else {
+                console.error("Nie znaleziono modala o ID loginModal");
+            }
+        };
+
+        // Czekamy aż cała strona się załaduje
+        window.addEventListener('load', function () {
+            const checkbox = document.getElementById('use-points-checkbox');
+
+            if (checkbox) {
+                checkbox.addEventListener('change', function () {
+                    const currentUser = localStorage.getItem('username');
+
+                    if (this.checked && !currentUser) {
+                        alert("Please Sign in or Register to use points!");
+                        const modal = document.getElementById('loginModal');
+                        if (modal) {
+                            modal.style.display = 'flex';
+                        }
+                        this.checked = false;
+                    }
+                });
+            }
+        });
+
+        
+        function toggleAuth() {
+            const modal = document.getElementById('loginModal');
+            
+
+            // Potem pokazujemy samego modala
+            modal.style.display = 'flex';
+
+            console.log("Wymuszono otwarcie rodzica i modala");
+        }
+
+        // Funkcja pomocnicza, żeby ikona zmieniała się po załadowaniu strony
+        window.onload = function () {
+            const icon = document.getElementById('auth-icon');
+            if (localStorage.getItem('username')) {
+                icon.innerText = '🚫'; // Ikona "wyloguj/przekreślona"
+            }
+        };
+        // Zmienna przechowująca stan tymczasowy vouchera
+        let pendingVoucher = null;  // Tymczasowe przechowanie danych vouchera przed zatwierdzeniem
+        let hasUsedVoucher = false; // Blokada przed ponownym wiciem vouchera w tej samej sesji
+        var appliedVoucher = null;
+        var tempMemberships = null;
+        var appliedMembershipCode = null;
+
+        function applyVoucher() {
+            const voucherInput = document.getElementById('voucher-input');
+            if (!voucherInput) return;
+
+            const code = voucherInput.value.replace(/\s+/g, '').toUpperCase();
+            if (!code) {
+                alert("Enter voucher number!");
+                return;
+            }
+
+            const totalElement = document.getElementById('pay-amount');
+            if (!totalElement) return;
+
+            let currentTotal = parseFloat(totalElement.innerText.replace(' €', '').replace(',', '.'));
+
+            if (currentTotal <= 0) {
+                alert("Amouny to pay is 0 Already!.");
+                return;
+            }
+
+            try {
+                if (!tempMemberships) {
+                    tempMemberships = JSON.parse(localStorage.getItem('moviePlanetMemberships')) || [];
+                }
+                const mIdx = tempMemberships.findIndex(m => String(m.code || '').replace(/\s+/g, '').toUpperCase() === code);
+                if (mIdx !== -1) {
+                    if (appliedMembershipCode) {
+                        alert("Membership discount can only be used once per transaction. You can still apply a regular voucher.");
+                        voucherInput.value = "";
+                        return;
+                    }
+                    const m = tempMemberships[mIdx];
+                    const isExpired = m.expiresAt && new Date(m.expiresAt) <= new Date();
+                    if (m.active === false || isExpired) {
+                        alert("This Membership ID is inactive or expired.");
+                        voucherInput.value = "";
+                        return;
+                    }
+
+                    const pct = Number(m.discountPercent ?? m.discount ?? 0);
+                    const off = Number((currentTotal * (pct / 100)).toFixed(2));
+                    const nextTotal = Math.max(0, Number((currentTotal - off).toFixed(2)));
+
+                    const initialMemberAmount = Number(m.paidAmount ?? m.balance ?? m.value ?? 0);
+                    const currentMemberBalance = Number(m.remainingBalance ?? m.balance ?? initialMemberAmount);
+                    const remainingMemberBalance = Math.max(0, Number((currentMemberBalance - off).toFixed(2)));
+
+                    tempMemberships[mIdx] = {
+                        ...m,
+                        paidAmount: initialMemberAmount,
+                        balance: remainingMemberBalance,
+                        remainingBalance: remainingMemberBalance
+                    };
+
+                    totalElement.innerText = nextTotal.toFixed(2) + " €";
+                    const altTotal = document.getElementById('total');
+                    if (altTotal) {
+                        altTotal.innerText = nextTotal.toFixed(2) + " €";
+                    }
+
+                    appliedMembershipCode = m.code;
+                    voucherInput.value = "";
+                    voucherInput.disabled = false;
+
+                 
+
+                    alert(
+                        `Membership #${m.code} (${pct}%)\n` +
+                        `Initial amount on Member ID: ${initialMemberAmount.toFixed(2)} €\n` +
+                        `Discount used now: -${off.toFixed(2)} €\n` +
+                        `Remaining on Member ID: ${remainingMemberBalance.toFixed(2)} €\n` +
+                        `Remaining to pay: ${nextTotal.toFixed(2)} €\n\n` +
+                        `Press Cancel to restore voucher value`
+                    );
+                    return;
+                }
+
+
+            } catch (err) {
+                console.error(err);
+            }
+
+            // Jeśli tempVouchers nie istnieje jeszcze w tej sesji, kopiujemy stan z localStorage
+            if (!tempVouchers) {
+                tempVouchers = JSON.parse(localStorage.getItem('myVouchers')) || [];
+            }
+
+            const foundVoucherIndex = tempVouchers.findIndex(v => String(v.code || '').replace(/\s+/g, '').toUpperCase() === code);
+
+            if (foundVoucherIndex === -1) {
+                alert("Invalid or already used voucher.");
+                return;
+            }
+
+            const voucher = tempVouchers[foundVoucherIndex];
+            const amountToTake = Math.min(currentTotal, voucher.value);
+            const remainingOnVoucher = voucher.value - amountToTake;
+            const newTotal = currentTotal - amountToTake;
+
+            // Aktualizacja ceny na ekranie modala
+            totalElement.innerText = newTotal.toFixed(2) + " €";
+            const altTotal = document.getElementById('total');
+            if (altTotal) {
+                altTotal.innerText = newTotal.toFixed(2) + " €";
+            }
+
+            // Aktualizujemy TYLKO tablicę tymczasową (nie ruszamy localStorage przed Pay Now!)
+            if (remainingOnVoucher <= 0) {
+                tempVouchers.splice(foundVoucherIndex, 1);
+            } else {
+                tempVouchers[foundVoucherIndex].value = remainingOnVoucher;
+            }
+
+            // Komunikaty dla użytkownika
+            if (remainingOnVoucher <= 0 && newTotal > 0) {
+                alert(`Voucher has been cleared (used: ${amountToTake.toFixed(2)} €).\nAmount left to pay: ${newTotal.toFixed(2)} €. Enter next voucher number..\n\nPress Cancel to restore voucher value.`);
+            } else {
+                alert(`Voucher applied!\nUsed: ${amountToTake.toFixed(2)} €\nRemaining on voucher: ${remainingOnVoucher.toFixed(2)} €\n\nPress Cancel to restore voucher value.`);
+            }
+
+            voucherInput.value = "";
+
+            // Ukrywamy pola płatności, jeśli kwota spadła do zera
+            if (newTotal <= 0) {
+                const cardForm = document.getElementById('card-form-wrapper');
+                if (cardForm) cardForm.style.display = 'none';
+
+                const voucherWrapper = document.getElementById('voucher-wrapper');
+                if (voucherWrapper) voucherWrapper.style.display = 'none';
+            }
+        }
+        
+        function cancelPaymentProcess() {
+            console.log("--- DZIAŁA: Funkcja cancelPaymentProcess została wywołana! ---");
+
+            // 1. Odrzucamy zmiany w voucherach – pamięć tymczasowa jest czyszczona,
+            // a localStorage pozostaje całkowicie nietknięty!
+            tempVouchers = null;
+            tempMemberships = null;
+            appliedMembershipCode = null;
+            const statusTextEl = document.getElementById('status-text');
+            if (statusTextEl) {
+                statusTextEl.style.color = "#ffffff";
+                statusTextEl.innerText = "Click below to simulate payment";
+            }
+
+            // KLUCZOWE: Zerujemy wszelkie zmienne przechowujące kwotę zniżki z vouchera,
+            // żeby system przestał ją odejmować od ceny końcowej!
+            if (typeof discountAmount !== 'undefined') discountAmount = 0;
+            if (typeof appliedDiscount !== 'undefined') appliedDiscount = 0;
+            if (typeof voucherDiscount !== 'undefined') voucherDiscount = 0;
+            if (typeof currentDiscount !== 'undefined') currentDiscount = 0;
+
+            // 2. Zamykamy okno płatności
+            const modal = document.getElementById('loginModal') || document.getElementById('payment-modal');
+            if (modal) {
+                modal.style.display = 'none';
+            }
+
+            // 3. Resetujemy formularz karty
+            const cardForm = document.getElementById('card-form-wrapper');
+            if (cardForm) {
+                cardForm.style.display = 'block';
+            }
+            document.querySelectorAll('#payment-modal input, #card-form-wrapper input').forEach(el => {
+                el.value = "";
+            });
+
+            // 4. Odblokowujemy przycisk Apply i czyszczymy pole input
+            const applyBtn = document.getElementById('apply-voucher-btn');
+            if (applyBtn) {
+                applyBtn.disabled = false;
+                applyBtn.style.opacity = "1";
+            }
+
+            const voucherInput = document.getElementById('voucher-input');
+            if (voucherInput) {
+                voucherInput.value = "";
+                voucherInput.disabled = false;
+                voucherInput.placeholder = "Enter Code or Membership ID";
+            }
+
+            // 5. Przeliczamy cenę bazową na nowo (bez odliczonego vouchera)
+            let foodTotal = typeof calculatesSnacksOnly === 'function' ? calculatesSnacksOnly() : 0;
+
+            const foodTotalDisplay = document.getElementById('food-total');
+            if (foodTotalDisplay) {
+                foodTotalDisplay.innerText = foodTotal.toFixed(2) + ' €';
+            }
+
+            const ticketTotalDisplay = document.getElementById('tickets-total');
+            let ticketVal = ticketTotalDisplay ? parseFloat(ticketTotalDisplay.innerText.replace(' €', '').replace(',', '.')) || 0 : 0;
+
+            // Czysta suma bez żadnych zniżek z vouchera
+            let correctTotalSum = ticketVal + foodTotal;
+
+            const finalTotal = document.getElementById('total');
+            if (finalTotal) {
+                finalTotal.innerText = correctTotalSum.toFixed(2) + ' €';
+            }
+
+            if (typeof lastKnownPrice !== 'undefined') {
+                lastKnownPrice = correctTotalSum.toFixed(2) + ' €';
+            }
+        }
+
+        document.addEventListener('click', function (event) {
+            // Sprawdzamy, czy kliknięty element to przycisk Cancel / Anuluj w modalu
+            if (event.target && (event.target.innerText === 'Cancel' || event.target.id === 'cancel-payment-btn')) {
+                cancelPaymentProcess();
+            }
+        });
+
+
+        window.addEventListener('storage', function (e) {
+            if (e.key === 'myVouchers' || e.key === 'moviePlanetVouchers') {
+                tempVouchers = null;
+            }
+            if (e.key === 'moviePlanetMemberships') {
+                tempMemberships = null;
+            }
+        });
+
+        
+
+    </script>
+    <script src="auth.js" defer></script>
+
+
+
+
+
+</body>
+</html>

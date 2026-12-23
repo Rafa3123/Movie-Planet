@@ -1,0 +1,374 @@
+<!Doctype html>
+<html lang="en">
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="all media"
+    <Title Movie List</Title>
+    <link rel="stylesheet" type="text/css" href="styles6.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <div id="Nemo">
+        <nav>
+            <button type="button" class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNavMenu()">
+                <ion-icon name="menu-outline" id="nav-toggle-icon"></ion-icon>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html" target="_self">All Movies</a></li>
+                <li><a href="Cinemas.html" target="_blank">Cinemas</a></li>
+                <li><a href="Coming Soon.html" target="_blank">Coming Soon</a></li>
+                <li><a href="Vouchers.html" target="_blank">Vouchers</a></li>
+                <li><a href="About us.html" target="_blank">About Us</a></li>
+                <li>
+                    <div id="userMenu">
+                        <span id="userNameDisplay" style="color: white; margin-right: 15px; font-weight: bold;"></span>
+
+                        <button id="authTrigger" onclick="toggleLogin()" class="auth-btn">Sign In / Register</button>
+                        <button id="logoutBtn" onclick="logout()" class="auth-btn" style="display: none;">Logout</button>
+                    </div>
+                </li>
+
+            </ul>
+        </nav>
+    </div>
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 id="modalTitle">Register</h2>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <input type="text" id="username" placeholder="Name" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="button" id="toggle-pass" onclick="togglePass()">👁️</button>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                <button type="button" id="toggle-pass2" onclick="togglePass()">👁️</button>
+                <div class="btn-group">
+                    <button type="submit" id="submitBtn">Register</button>
+                    <button type="button" onclick="closeLoginModal()">Cancel</button>
+                </div>
+            </form>
+            <p id="toggleText" onclick="switchMode()" style="cursor:pointer; color: blue;">
+                Already have an account Log in
+            </p>
+        </div>
+    </div>
+
+
+    <div class="cs-showcase-wrapper" id="csShowcase">
+        <div class="cs-showcase-frame">
+            <!-- Lewa kolumna: plakat z przyciskiem Play -->
+            <div class="cs-poster-box">
+                <a href="#" id="csPosterLink" onclick="openCurrentTrailer(event)">
+                    <img id="csPosterImg" src="images/fast12.jpeg" alt="The Fast & Furious 12" />
+
+                </a>
+            </div>
+
+            <!-- Prawa kolumna: tytuł, opis, Read More i przycisk Watch Trailer -->
+            <div class="cs-info-box">
+                <span class="cs-tag">COMING SOON</span>
+                <h2 id="csTitle">The Fast &amp; Furious 12</h2>
+                <p class="cs-desc">
+                    <span id="csShortDesc">
+                        One last ride — right before afternoon nap time. Dom and the crew are back in their seventies
+                        , trading street racing for prescription refills, bingo nights, and high-speed chases in a heavily modified rust-bucket packed with walkers and luggage.
+                    </span>
+                    <span id="csMoreDesc" style="display:none;"> With bifocals on and orthopedic cushions strapped in, they prove that you never turn your back on family – even if you forget where you parked.</span>
+                </p>
+
+                <div class="cs-actions">
+                    <button type="button" class="cs-btn-trailer" onclick="openCurrentTrailer(event)">▶ Watch Trailer</button>
+                    <button type="button" id="csReadMoreBtn" class="cs-btn-more" onclick="toggleShowcaseReadMore()">Read More</button>
+                </div>
+            </div>
+
+            <!-- Strzałki nawigacji -->
+            <button type="button" class="cs-nav-arrow cs-prev" aria-label="Previous movie" onclick="changeSlide(-1)">&#10094;</button>
+            <button type="button" class="cs-nav-arrow cs-next" aria-label="Next movie" onclick="changeSlide(1)">&#10095;</button>
+        </div>
+
+        <!-- Kropki pod ramką -->
+        <div class="cs-dots" id="csDots"></div>
+    </div>
+
+    <div id="footer" class="footer-coming-soon">
+        <div class="footer-container">
+            <div id="column1" class="footer-col">
+                <ul class="social">
+                    <li><a href="http://www.facebook.com" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a></li>
+                    <li><a href="https://x.com" target="_blank"><ion-icon name="close-sharp"></ion-icon></a></li>
+                    <li><a href="http://www.instagram.com" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a></li>
+                </ul>
+            </div>
+
+            <div id="column2" class="footer-col">
+                <ul class="info">
+                    <li><a href="https://www.google.ie/maps/" target="_blank">Find us</a></li>
+                    <li><a href="Careers.html" target="_blank">Careers</a></li>
+                    <li><a href="Feedback.html" target="_blank">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div id="address" class="footer-col">
+                <p class="contact">
+                    Movie Planet<br><br>
+                    Dublin 2. Merrion Street<br><br>
+                    Kyle Street, Cork, Ireland <br><br>
+                    tel.(+353) 01 455 12 89<br><br>
+                    email: Movie Planet@gmail.com
+                </p>
+
+            </div>
+
+            <div id="copyrightdiv">
+                <p class="copyright">Copyright ©2026 - Rafal Miedak - mendoz@interia.pl</p>
+
+            </div>
+
+
+        </div>
+
+
+
+
+
+
+        <!-- Okienko z wideo -->
+        <div id="trailerModal" onclick="if(event.target === this) closeTrailerModal()" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:9999; align-items:center; justify-content:center; padding:16px;">
+            <div style="position:relative; width:100%; max-width:850px; background:#111; border-radius:10px; overflow:hidden;">
+                <button type="button" onclick="closeTrailerModal()" style="position:absolute; top:10px; right:14px; z-index:10; background:rgba(0,0,0,0.75); color:#fff; border:none; border-radius:6px; padding:6px 10px; cursor:pointer; font-size:18px;">✕</button>
+                <video id="trailerModalVideo" controls preload="metadata" style="width:100%; max-height:80vh; display:block; background:#000;">
+                    Twoja przeglądarka nie obsługuje wideo HTML5.
+                </video>
+            </div>
+        </div>
+
+
+
+
+
+
+        <script>
+            const comingSoonMovies = [
+                {
+                    title: "The Fast & Furious 12",
+                    poster: "images/fast12.jpeg",
+                    video: "images/fast13.mp4",
+                    shortDesc: "One last ride — right before afternoon nap time. Dom and the crew are back in their seventies, trading street racing for prescription refills, bingo nights, and high-speed chases in a heavily modified rust-bucket packed with walkers and luggage.",
+                    moreDesc: " With bifocals on and orthopedic cushions strapped in, they prove that you never turn your back on family – even if you forget where you parked."
+                },
+                {
+                    title: "Terminator 1880",
+                    poster: "images/terminator west2.jpeg",
+                    video: "images/terminator boots.mp4",
+                    shortDesc: "Figuring that wiping out the Connor bloodline would be a breeze before modern technology existed, Skynet sent a Terminator straight into the Wild West of 1880. Simulation looked good: find a dusty frontier ancestor, Sarah great- grandfather-",
+                    moreDesc: " job done. In reality, between stagecoaches, trigger-happy locals, and a family tree that refuses to cooperate, this low-tech hit turns out to be anything but easy."
+                },
+
+                {
+                    title: "Freddy: A Nightmare Story",
+                    poster: "images/freddy3.jpeg",
+                    video: "images/freddy mov3.mp4",
+                    shortDesc: "Freddy Krueger is back with a wholesome new career as a bedtime storyteller, reading terrifying fairy tales to kids so they drift off peacefully. He never lays a sharp finger on the children — unless a curious parent opens the door to check if everything is alright.",
+                    moreDesc: " Interrupting storytime is strictly against house rules, and anyone asking too many questions at midnight quickly learns that bedtime has zero tolerance for nosy grown-ups."
+                },
+
+                {
+                    title: "The Ring: The Final Battle",
+                    poster: "images/ring1.jpeg",
+                    video: "images/samara1 vid.mp4",
+                    shortDesc: "Even after Samara's remains are burned and buried, her curse refuses to die — instead she haunts the very networks where part of the crew works, using dark spectral energy to rebuild a physical form and terrorize the city through the underground sewer grid.",
+                    moreDesc: " With creepy wet footsteps echoing beneath the streets and static creeping into every screen, a gritty sewer technician leads a ragtag squad underground armed with heavy-duty suction rigs to vacuum the vengeful spirit straight out of the pipes before the city drowns in nightmares."
+                },
+
+                {
+                    title: "007: Moonwalk",
+                    poster: "images/007moon.jpeg",
+                    video: "images/bond5 vid.mp4",
+                    shortDesc: "When MI6 discovers a secret rogue lunar base threatening global annihilation, James Bond is sent where no tuxedo has gone before. Low gravity, zero oxygen, and freezing vacuum are no match for Her Majesty’s finest — especially when there's an orbital martini on the line.",
+                    moreDesc: "When satellite intelligence reveals a covert lunar installation capable of smuggling Earth-shattering superweapons from orbit, MI6 deploys its top asset to the ultimate high frontier. Armed with Q's zero-G gadgetry, a pressurized space-tuxedo, and a modified moon buggy with ejector seats, Bond must infiltrate the lunar crater fortress before countdown. Whether wrestling henchmen in one-sixth gravity or dodging space lasers, 007 proves that espionage never dies — even when it's totally out of this world."
+                },
+
+                {
+                    title: "Hungry Birds",
+                    poster: "images/birds1.jpeg", // nazwa Twojego pliku z plakatem
+                    video: "images/bird vid.mp4", // nazwa pliku wideo
+                    shortDesc: "In this hilarious mashup of The Hunger Games, Angry Birds, and Hitchcock's The Birds, seaside tourist season becomes the ultimate avian battleground. May the fries be ever in their flavor — and let the feathers fly!",
+                    moreDesc: "Every summer on the coastal promenade, the Annual Feather Games begin. Inspired by The Hunger Games, Angry Birds, and Hitchcock's classic thriller, 'Hungry Birds' reveals the cutthroat reality of seaside wildlife: different avian tributes — from aggressive seagulls and cunning crows to stealthy pigeons — must compete in a brutal, hilarious survival tournament. The goal? To snatch, steal, and intercept the highest volume of tourist fast food. Whoever secures the most burgers and fries guarantees their flock's dominance for the winter. Prepare yourself not only for ruthless ambushes on unsuspecting tourists clutching their lunches, but also for explosive, zero-gravity aerial dogfights where the feathers fly, chips scatter, and nobody gets to finish their meal in peace."
+                }
+
+
+            ];
+
+
+
+            let currentSlide = 0;
+            let slideTimer = null;
+            let isHovered = false;
+            let isModalOpen = false;
+
+            function renderDots() {
+                const dotsContainer = document.getElementById("csDots");
+                if (!dotsContainer) return;
+                dotsContainer.innerHTML = "";
+                comingSoonMovies.forEach((_, idx) => {
+                    const dot = document.createElement("button");
+                    dot.type = "button";
+                    dot.className = "cs-dot" + (idx === currentSlide ? " active" : "");
+                    dot.setAttribute("aria-label", "Movie " + (idx + 1));
+                    dot.onclick = () => goToSlide(idx);
+                    dotsContainer.appendChild(dot);
+                });
+            }
+
+            function showSlide(index) {
+                currentSlide = (index + comingSoonMovies.length) % comingSoonMovies.length;
+                const movie = comingSoonMovies[currentSlide];
+
+                const img = document.getElementById("csPosterImg");
+                const title = document.getElementById("csTitle");
+                const shortDesc = document.getElementById("csShortDesc");
+                const moreDesc = document.getElementById("csMoreDesc");
+                const readMoreBtn = document.getElementById("csReadMoreBtn");
+
+                img.src = encodeURI(movie.poster);
+                img.alt = movie.title;
+                title.textContent = movie.title;
+                shortDesc.textContent = movie.shortDesc;
+                moreDesc.textContent = movie.moreDesc;
+                moreDesc.style.display = "none";
+                readMoreBtn.textContent = "Read More";
+
+                renderDots();
+            }
+
+            function changeSlide(step) {
+                showSlide(currentSlide + step);
+                restartAutoSlide();
+            }
+
+            function goToSlide(index) {
+                showSlide(index);
+                restartAutoSlide();
+            }
+
+            function toggleShowcaseReadMore() {
+                const moreDesc = document.getElementById("csMoreDesc");
+                const btn = document.getElementById("csReadMoreBtn");
+                const isHidden = moreDesc.style.display === "none";
+                moreDesc.style.display = isHidden ? "inline" : "none";
+                btn.textContent = isHidden ? "Read Less" : "Read More";
+            }
+
+            function startAutoSlide() {
+                stopAutoSlide();
+                slideTimer = setInterval(() => {
+                    if (!isHovered && !isModalOpen) {
+                        showSlide(currentSlide + 1);
+                    }
+                }, 7000);
+            }
+
+            function stopAutoSlide() {
+                if (slideTimer) {
+                    clearInterval(slideTimer);
+                    slideTimer = null;
+                }
+            }
+
+            function restartAutoSlide() {
+                startAutoSlide();
+            }
+
+            function openCurrentTrailer(event) {
+                event.preventDefault();
+                const movie = comingSoonMovies[currentSlide];
+                const modal = document.getElementById("trailerModal");
+                const video = document.getElementById("trailerModalVideo");
+                if (!modal || !video || !movie) return;
+
+                isModalOpen = true;
+                video.muted = false;
+                video.volume = 1;
+                video.src = encodeURI(movie.video);
+                modal.style.display = "flex";
+                video.load();
+                video.play().catch(() => { });
+            }
+
+            function closeTrailerModal() {
+                const modal = document.getElementById("trailerModal");
+                const video = document.getElementById("trailerModalVideo");
+                if (!modal || !video) return;
+
+                video.pause();
+                video.removeAttribute("src");
+                video.load();
+                modal.style.display = "none";
+                isModalOpen = false;
+            }
+
+            document.addEventListener("keydown", function (event) {
+                if (event.key === "Escape") {
+                    closeTrailerModal();
+                } else if (!isModalOpen && event.key === "ArrowRight") {
+                    changeSlide(1);
+                } else if (!isModalOpen && event.key === "ArrowLeft") {
+                    changeSlide(-1);
+                }
+            });
+
+            const showcaseEl = document.getElementById("csShowcase");
+            if (showcaseEl) {
+                showcaseEl.addEventListener("mouseenter", () => { isHovered = true; });
+                showcaseEl.addEventListener("mouseleave", () => { isHovered = false; });
+            }
+
+            showSlide(0);
+            startAutoSlide();
+        </script>
+
+        <script src="auth.js"></script>
+
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</body>

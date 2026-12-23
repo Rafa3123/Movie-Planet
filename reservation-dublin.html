@@ -1,0 +1,454 @@
+﻿<!Doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="all media"
+    <Title Reservation-Dublin </Title>
+    <link rel="stylesheet" type="text/css" href="styles6.css">
+</head>
+
+<div id="header"></div>
+
+
+
+
+<div id="Nemo">
+    <nav>
+        <button type="button" class="nav-toggle" aria-label="Toggle navigation" onclick="toggleNavMenu()">
+            <ion-icon name="menu-outline" id="nav-toggle-icon"></ion-icon>
+        </button>
+        <ul class="nav-menu">
+            <li><a href="index.html" target="_self">All Movies</a></li>
+            <li><a href="Cinemas.html" target="_blank">Cinemas</a></li>
+            <li><a href="Coming Soon.html" target="_blank">Coming Soon</a></li>
+            <li><a href="Vouchers.html" target="_self">Vouchers</a></li>
+            <li><a href="About us.html" target="_blank">About Us</a></li>
+            <li class="nav-auth-item">
+                <div id="userMenu">
+                    <span id="userNameDisplay" style="color: white; margin-right: 15px; font-weight: bold;"></span>
+
+                    <button id="authTrigger" onclick="toggleLogin()" class="auth-btn">Sign In / Register</button>
+                    <button id="logoutBtn" onclick="logout()" class="auth-btn" style="display: none;">Logout</button>
+                </div>
+
+
+
+        </ul>
+    </nav>
+</div>
+
+<div class="page-section-header">
+    <div class="header-title-block">
+        <span class="live-indicator">●</span>
+        <h1>Now Playing</h1>
+    </div>
+    <div class="header-address-block">
+        <p style="color: #ffffff !important;">
+            Movie Planet Cinema,<br>Dublin 2 Merrion Street
+        </p>
+    </div>
+</div>
+    </div>
+
+
+
+<body>
+    <div class="movie-booking-row" id="Mask">
+        <div class="video-wrapper">
+            <a href="https://www.youtube.com/watch?v=LZl69yk5lEY" target="_blank">
+                <img src="images/mask.jpeg" alt="Mask" class="movie-image">
+                <div class="play-button"></div>
+            </a>
+        </div>
+
+        <div class="movie-booking-description">
+
+            <div class="movie-header-flex">
+                <strong class="movie-title-text" id="jump-mask">The Mask (1994)</strong>
+
+                <div class="movie-meta-info">
+                    <span class="runtime-badge">101 min</span>
+                    <span class="pg-rating-badge">PG-12</span>
+                </div>
+            </div>
+
+            <div class="movie-body-text-block">
+                <p class="synopsis-text">
+                    A high-energy fantasy comedy directed by Chuck Russell.
+                    The film stars Jim Carrey as Stanley Ipkiss,
+                    a timid bank clerk who discovers a magical mask that transforms him into a zany,
+                    green-faced trickster with superhuman powers.
+                    <span class="more-text">
+                        Cameron Diaz makes her cinematic debut as Tina Carlyle,
+                        the stunning lounge singer who catches Stanley's eye. With its innovative special effects,
+                        vibrant visual style, and Carrey’s legendary comedic performance,
+                        the film became a massive global hit and a 90s pop culture icon.
+                    </span>
+                </p>
+                <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+            </div>
+
+            <div class="showtimes-section">
+
+                <div class="showtimes-grid">
+
+                    <a href="Seats.html?movie=The Mask (1994)&time=15:30&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">15:30</span>
+                        <span class="btn-screen">Screen 3</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=The Mask (1994)&time=17:00&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">17:00</span>
+                        <span class="btn-screen">Screen 6</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=The Mask (1994)&time=19:00&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">19:00</span>
+                        <span class="btn-screen">Screen 7</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=The Mask (1994)&time=21:00&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">21:00</span>
+                        <span class="btn-screen">Screen 1</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+                    <div class="price-city-wrapper" style="margin-left: auto; text-align: right; padding-right: 20px; align-self: center;">
+
+                        <div class="price" style="font-size: 16px; margin-bottom: 4px;">
+                            Tickets from 15.00 €
+                        </div>
+
+                        <div class="city" style="font-weight: bold; font-size: 14px; color: #ffffff; letter-spacing: 1px;">
+                            DUBLIN
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="movie-booking-row" id="Mask">
+        <div class="video-wrapper">
+            <a href="https://www.youtube.com/watch?v=dgC9Q0uhX70" target="_blank">
+                <img src="images/Batman.jpeg" alt="Batman" class="movie-image" />
+                <div class="play-button"></div>
+            </a>
+        </div>
+        <div class="movie-booking-description">
+
+            <div class="movie-header-flex">
+                <strong class="movie-title-text" id="jump-batman">Batman (1989)</strong>
+                <div class="movie-meta-info">
+                    <span class="runtime-badge">126 min</span>
+                    <span class="pg-rating-badge">PG-13</span>
+                </div>
+            </div>
+
+            <div class="movie-body-text-block">
+                <p class="synopsis-text">
+                    Released on June 23, 1989, Batman is a stylish, gothic superhero film directed by Tim Burton.
+                    Stars Michael Keaton and Jack Nicholson as joker, whose twisted transformation sets Gotham City into chaos.
+                    Kim Basinger plays Vicki Vale, a photojournalist caught between the two men.
+                    <span class="more-text">
+                        With its dark tone, iconic Danny Elfman score, and groundbreaking visuals,
+                        the film redefined superhero cinema and launched a new era for the Batman franchise.
+
+                    </span>
+                </p>
+                <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+            </div>
+
+            <div class="showtimes-section">
+
+                <div class="showtimes-grid">
+
+                    <a href="Seats.html?movie=Batman (1989)&time=18:30&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">18:30</span>
+                        <span class="btn-screen">Screen 6</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=Batman (1989)&time=20:00&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">20:00</span>
+                        <span class="btn-screen">Screen 8</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=Batman (1989)&time=20:45&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">20:45</span>
+                        <span class="btn-screen">Screen 3</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=Batman (1989)&time=21:50&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">21:50</span>
+                        <span class="btn-screen">Screen 1</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+                    <div class="price-city-wrapper" style="margin-left: auto; text-align: right; padding-right: 20px; align-self: center;">
+
+                        <div class="price" style="font-size: 16px; margin-bottom: 4px;">
+                            Tickets from 15.00 €
+                        </div>
+
+                        <div class="city" style="font-weight: bold; font-size: 14px; color: #ffffff; letter-spacing: 1px;">
+                            DUBLIN
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="movie-booking-row" id="Mask">
+        <div class="video-wrapper">
+            <a href="https://www.youtube.com/watch?v=5ZAhzsi1ybM" target="_blank">
+                <img src="images/pulp.jpeg" alt="Batman" class="movie-image" />
+                <div class="play-button"></div>
+            </a>
+        </div>
+        <div class="movie-booking-description">
+
+            <div class="movie-header-flex">
+                <strong class="movie-title-text" id="jump-pulp">Pulp Fiction (1994)</strong>
+                <div class="movie-meta-info">
+                    <span class="runtime-badge">154 min</span>
+                    <span class="pg-rating-badge">PG-17</span>
+                </div>
+            </div>
+
+            <div class="movie-body-text-block">
+                <p class="synopsis-text">
+
+
+                    Directed by Quentin Tarantino,
+                    this neo-noir crime masterpiece is famous for its non-linear storyline and sharp dialogue.
+                    The film weaves together the stories of two hitmen,
+                    Vincent Vega (John Travolta) and Jules Winnfield (Samuel L. Jackson),
+                    a prize fighter (Bruce Willis), and a gangster's wife (Uma Thurman).
+                    <span class="more-text">
+                        With its eclectic soundtrack, bold visual style, and perfect blend of dark humor and violence,
+                        Pulp Fiction revitalized independent cinema and won the Palme d'Or at the Cannes Film Festival,
+                        cementing its place as one of the most influential films of the 90s.
+                    </span>
+                </p>
+                <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+            </div>
+
+            <div class="showtimes-section">
+
+                <div class="showtimes-grid">
+
+                    <a href="Seats.html?movie=Pulp Fiction (1994)&time=19:45&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">19:45</span>
+                        <span class="btn-screen">Screen 6</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=Pulp Fiction (1994)&time=20:15&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">20:15</span>
+                        <span class="btn-screen">Screen 5</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=Pulp Fiction (1994)&time=22:00&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">22:00</span>
+                        <span class="btn-screen">Screen 3</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=Pulp Fiction (1994)&time=22:30&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">22:30</span>
+                        <span class="btn-screen">Screen 1</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+                    <div class="price-city-wrapper" style="margin-left: auto; text-align: right; padding-right: 20px; align-self: center;">
+
+                        <div class="price" style="font-size: 16px; margin-bottom: 4px;">
+                            Tickets from 15.00 €
+                        </div>
+
+                        <div class="city" style="font-weight: bold; font-size: 14px; color: #ffffff; letter-spacing: 1px;">
+                            DUBLIN
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="movie-booking-row" id="Mask">
+        <div class="video-wrapper">
+            <a href="https://www.youtube.com/watch?v=t06RUxPbp_c" target="_blank">
+                <img src="images/spider.jpeg" alt="Side-Man" class="movie-image" />
+                <div class="play-button"></div>
+            </a>
+        </div>
+        <div class="movie-booking-description">
+
+            <div class="movie-header-flex">
+                <strong class="movie-title-text" id="jump-spider">The Amazing Spider-Man (2012)</strong>
+                <div class="movie-meta-info">
+                    <span class="runtime-badge">136 min</span>
+                    <span class="pg-rating-badge">PG-13</span>
+                </div>
+            </div>
+
+            <div class="movie-body-text-block">
+                <p class="synopsis-text">
+
+
+                    A reboot directed by Marc Webb.
+                    Stars Andrew Garfield as Peter Parker and Emma Stone as Gwen Stacy, his love interest,
+                    and Rhys Ifans portrays the villainous Dr. Curt Connors, who transforms into the monstrous Lizard.
+                    The film explores Peter’s search for the truth about his parents’
+                    <span class="more-text">
+                        disappearance while grappling with his new identity and responsibilities as Spider-Man.
+                        With a more emotional and grounded tone than previous versions,
+                        it blends action, romance, and mystery into a fresh take on the iconic superhero.
+                    </span>
+
+                </p>
+                <button class="read-more-btn" onclick="toggleReadMore(this)">Read More</button>
+            </div>
+
+            <div class="showtimes-section">
+
+                <div class="showtimes-grid">
+
+                    <a href="Seats.html?movie=The Amazing Spider-Man (2012&time=19:30&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">19:30</span>
+                        <span class="btn-screen">Screen 8</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=The Amazing Spider-Man (2012)&time=20:15&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">20:15</span>
+                        <span class="btn-screen">Screen 5</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=The Amazing Spider-Man (2012)&time=21:30&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">21:30</span>
+                        <span class="btn-screen">Screen 7</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+
+                    <a href="Seats.html?movie=The Amazing Spider-Man (2012)&time=22:30&cinema=Dublin Merrion Street" target="_blank" class="cinema-btn">
+                        <span class="btn-time">22:30</span>
+                        <span class="btn-screen">Screen 2</span>
+                        <span class="btn-action">BOOK</span>
+                    </a>
+                    <div class="price-city-wrapper" style="margin-left: auto; text-align: right; padding-right: 20px; align-self: center;">
+
+                        <div class="price" style="font-size: 16px; margin-bottom: 4px;">
+                            Tickets from 15.00 €
+                        </div>
+
+                        <div class="city" style="font-weight: bold; font-size: 14px; color: #ffffff; letter-spacing: 1px;">
+                            DUBLIN
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="footer">
+        <div class="footer-container">
+            <div id="column1" class="footer-col">
+                <ul class="social">
+                    <li><a href="http://www.facebook.com" target="_blank"><ion-icon name="logo-facebook"></ion-icon></a></li>
+                    <li><a href="https://x.com" target="_blank"><ion-icon name="close-sharp"></ion-icon></a></li>
+                    <li><a href="http://www.instagram.com" target="_blank"><ion-icon name="logo-instagram"></ion-icon></a></li>
+                </ul>
+            </div>
+
+            <div id="column2" class="footer-col">
+                <ul class="info">
+                    <li><a href="https://www.google.ie/maps/" target="_blank">Find us</a></li>
+                    <li><a href="Careers.html" target="_blank">Careers</a></li>
+                    <li><a href="Feedback.html" target="_blank">Feedback</a></li>
+                </ul>
+            </div>
+
+            <div id="address" class="footer-col">
+                <p class="contact">
+                    Movie Planet<br><br>
+                    Dublin 2. Merrion Street<br><br>
+                    Kyle Street, Cork, Ireland <br><br>
+                    tel.(+353) 01 455 12 89<br><br>
+                    email: Movie Planet@gmail.com
+                </p>
+
+            </div>
+
+            <div id="copyrightdiv">
+                <p class="copyright">Copyright ©2026 - Rafal Miedak - mendoz@interia.pl</p>
+
+            </div>
+
+
+        </div>
+
+        <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    </div>
+
+
+
+   
+
+
+
+
+    <div id="loginModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h2 id="modalTitle">Register</h2>
+            <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                <input type="text" id="username" placeholder="Name" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="button" id="toggle-pass" onclick="togglePass()">👁️</button>
+                <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                <button type="button" id="toggle-pass2" onclick="togglePass()">👁️</button>
+                <div class="btn-group">
+                    <button type="submit" id="submitBtn">Register</button>
+                    <button type="button" onclick="closeLoginModal()">Cancel</button>
+                </div>
+            </form>
+            <p id="toggleText" onclick="switchMode()" style="cursor:pointer; color: blue;">
+                Already have an account Log in
+            </p>
+        </div>
+    </div>
+
+
+
+
+    <script src="auth.js"></script>
+
+    <script>
+        // To wymusza aktualizację nagłówka zaraz po wczytaniu strony
+        document.addEventListener("DOMContentLoaded", function () {
+            updateHeader();
+        });
+    </script>
+
+
+
+
+
+</body>
+</html>
